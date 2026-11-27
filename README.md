@@ -1,18 +1,18 @@
 # Kirtana's art corner
 
-The website of **Kirtana Bhat**, a self-taught painter based in Germany who works in oils and
-acrylics. It sells her original paintings and is built to answer the question every buyer has
-with a photo of a painting: *how big is it, and how will it look on my wall?*
+Hi, I'm **Kirtana Bhat**, a self-taught painter based in Germany, working mostly in oils and
+acrylics. This is the website where I sell my original paintings. I built it to answer the question
+every buyer has when looking at a photo of a painting: *how big is it, and how will it look on my wall?*
 
-> **The artwork is not in this repository.** The paintings, her signature and every image made
-> from them are kept off GitHub on purpose (see [What's not in this repository](#whats-not-in-this-repository)).
+> **My artwork is not in this repository.** My paintings, my signature and every image made from
+> them are kept off GitHub on purpose (see [What's not in this repository](#whats-not-in-this-repository)).
 > A fresh clone runs, but shows empty frames until those files are added.
 
 ## What the site does
 
 **The wall (home page).** Every painting hangs on one plaster wall **at true relative scale**: the
 72 × 48 in *Birds* really does hang six times as tall as a 12 × 9 in canvas. Each work is grouped by size
-(Large, Medium, Small), ordered by the artist's own ranking, and has a small museum-style label with
+(Large, Medium, Small), ordered by my own ranking, and has a small museum-style label with
 title, size, price and availability. A **Wall / List** switch turns the wall into a price list.
 
 **Each painting's page.** Large image, size, price, *Reserve / Buy* (opens an email), a shipping
@@ -21,7 +21,7 @@ note, and two ways to picture it at home:
 - **Step inside**: a full-screen walk-through of real rooms, captured in 3D as
   [Gaussian splats](https://en.wikipedia.org/wiki/Gaussian_splatting): a reading room, an attic
   bedroom, a gallery and a café terrace in Croatia. The painting hangs at its true size on a real
-  wall, the other walls are filled with a curated arrangement of her work, and any painting can be
+  wall, the other walls are filled with a curated arrangement of my work, and any painting can be
   swapped onto any wall. A light switch turns the room to evening light. Paintings that are too
   large for a room are offered the rooms they do fit.
 - **See it on your wall**: phone AR. A true-size 3D model of the framed painting is placed on the
@@ -36,7 +36,7 @@ note, and two ways to picture it at home:
 - A *Get In Touch* contact page, a floating envelope that opens the newsletter, and draft privacy
   and terms pages.
 - A paint-brush cursor whose clicks leave a short-lived splash of paint.
-- A watercolour swash behind her name on hover, and a signature that draws itself on load.
+- A watercolour swash behind my name on hover, and my signature drawing itself on load.
 - Optional quiet sounds, off by default.
 - Keyboard navigable, with `prefers-reduced-motion` respected throughout.
 
@@ -117,11 +117,11 @@ These are listed in [`.gitignore`](.gitignore) so they can never be published by
 
 | Path | What it is |
 |---|---|
-| `assets/paintings/` | full-resolution photos of the original paintings |
+| `assets/paintings/` | full-resolution photos of my original paintings |
 | `assets/works/` | every image and AR model made from them |
-| `assets/brand/` | her signature and drawings derived from her work |
+| `assets/brand/` | my signature and drawings derived from my work |
 | `assets/splats/**/*teaser*.jpg` | 3D room previews, which show the paintings on the walls |
-| `data/site.json` | personal contact details (email, social links) |
+| `data/site.json` | my contact details (email, social links) |
 | `.env`, `*.key`, `*.pem`, `secrets/` … | any keys or credentials |
 
 To deploy, upload the code from this repository **plus** those folders and `data/site.json`
@@ -143,9 +143,9 @@ The 3D libraries load from a CDN only when a visitor opens a room or AR.
 ## Credits: 3D rooms
 
 All four rooms are scans published on [SuperSplat](https://superspl.at) under
-[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). They were cropped, aligned and
-simplified for the web, and existing artworks were painted out. The full list of changes is in
-`assets/splats/rooms.json`, and the credit is shown inside each room.
+[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). I cropped, aligned and simplified them
+for the web, and painted out the artworks that were already hanging in them. The full list of
+changes is in `assets/splats/rooms.json`, and the credit is shown inside each room.
 
 | Room | Scan | Author |
 |---|---|---|
@@ -156,5 +156,5 @@ simplified for the web, and existing artworks were painted out. The full list of
 
 ## Copyright
 
-The paintings and the artist's signature are © Kirtana Bhat, all rights reserved, and are not part
-of this repository. Third-party code and 3D scans keep their own licences as listed above.
+My paintings and my signature are © Kirtana Bhat, all rights reserved, and are not part of this
+repository. Third-party code and 3D scans keep their own licences as listed above.
