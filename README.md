@@ -1,8 +1,9 @@
 # Kirtana's art corner
 
-Hi, I'm **Kirtana Bhat**, a self-taught painter based in Germany, working mostly in oils and
-acrylics. This is the website where I sell my original paintings. I built it to answer the question
-every buyer has when looking at a photo of a painting: *how big is it, and how will it look on my wall?*
+Hi, I'm **Kirtana Bhat**, a self-taught artist based in Germany. This website is my attempt at
+learning to build with AI and upskilling myself. I made it by directing AI coding agents (Anthropic's
+Claude, working as a small team of agents that built, reviewed and tested the site) and reviewing
+everything they produced, from the true-scale wall to the 3D rooms.
 
 > **My artwork is not in this repository.** My paintings, my signature and every image made from
 > them are kept off GitHub on purpose (see [What's not in this repository](#whats-not-in-this-repository)).
