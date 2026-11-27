@@ -19,7 +19,7 @@ const IGNORE = [
 const STAMP = 288; // CSS px: the stamp canvas, room for the largest drop and its flung droplets
 const SIZE_MIN = 28, SIZE_MAX = 50; // diameter of a drop's body, CSS px
 const ENGINE_SIZE = 0.7; // engine `size` per px of body diameter (measured on screen)
-const HOLD = 1000, DRY = 1000, MAX_DROPS = 12; // ms at full colour, ms fading out
+const HOLD = 500, DRY = 500, MAX_DROPS = 12; // ms at full colour, ms fading out
 const OPACITY = 0.75; // a drop's full colour
 
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
