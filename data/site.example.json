@@ -1,0 +1,27 @@
+{
+  "_readme": "Template for data/site.json, which holds personal contact details and is git-ignored. Copy this file to data/site.json and fill in the real values before running or deploying the site.",
+  "artist": "Kirtana",
+  "email": "TODO: your email",
+  "intro": "Welcome to Kirtana's art corner",
+  "about": [
+    "TODO: first paragraph of the Meet the artist text.",
+    "TODO: second paragraph."
+  ],
+  "shipping": "All paintings are safely packed with an Authenticity Certificate.",
+  "currency": "EUR",
+  "contact": {
+    "formAction": ""
+  },
+  "newsletter": {
+    "formAction": "",
+    "method": "POST",
+    "emailField": "email",
+    "privacyUrl": "privacy.html",
+    "termsUrl": "terms.html"
+  },
+  "socials": {
+    "instagram": "",
+    "youtube": "",
+    "facebook": ""
+  }
+}

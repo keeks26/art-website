@@ -1,0 +1,817 @@
+{
+  "generated": "2026-11-21T00:12:16.224Z",
+  "works": [
+    {
+      "id": "large-1",
+      "slug": "birds",
+      "title": "Birds",
+      "sizeClass": "large",
+      "rank": 1,
+      "order": 1,
+      "widthCm": 121.92,
+      "heightCm": 182.88,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 600,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/large-1/full.jpg",
+            "wall": "assets/works/large-1/wall.jpg",
+            "wallSm": "assets/works/large-1/wall-sm.jpg",
+            "thumb": "assets/works/large-1/thumb.jpg",
+            "px": [
+              1472,
+              2146
+            ],
+            "wallPx": [
+              823,
+              1200
+            ],
+            "wallSmPx": [
+              480,
+              700
+            ]
+          },
+          "widthCm": 121.92,
+          "heightCm": 182.88,
+          "widthIn": 48,
+          "heightIn": 72,
+          "imageCm": [
+            121.92,
+            177.744783
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 48,
+      "heightIn": 72,
+      "framedCm": [
+        126.72,
+        182.544783
+      ],
+      "model": "assets/works/large-1/model.glb"
+    },
+    {
+      "id": "large-2",
+      "slug": "castle",
+      "title": "Castle",
+      "sizeClass": "large",
+      "rank": 2,
+      "order": 2,
+      "widthCm": 81.28,
+      "heightCm": 121.92,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 300,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/large-2/full.jpg",
+            "wall": "assets/works/large-2/wall.jpg",
+            "wallSm": "assets/works/large-2/wall-sm.jpg",
+            "thumb": "assets/works/large-2/thumb.jpg",
+            "px": [
+              1084,
+              1984
+            ],
+            "wallPx": [
+              655,
+              1200
+            ],
+            "wallSmPx": [
+              382,
+              700
+            ]
+          },
+          "widthCm": 81.28,
+          "heightCm": 121.92,
+          "widthIn": 32,
+          "heightIn": 48,
+          "imageCm": [
+            66.613548,
+            121.92
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 32,
+      "heightIn": 48,
+      "framedCm": [
+        71.413548,
+        126.72
+      ],
+      "model": "assets/works/large-2/model.glb"
+    },
+    {
+      "id": "large-3",
+      "slug": "wall-painting",
+      "title": "Wall painting",
+      "sizeClass": "large",
+      "rank": 3,
+      "order": 3,
+      "widthCm": 81.28,
+      "heightCm": 121.92,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 300,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/large-3/full.jpg",
+            "wall": "assets/works/large-3/wall.jpg",
+            "wallSm": "assets/works/large-3/wall-sm.jpg",
+            "thumb": "assets/works/large-3/thumb.jpg",
+            "px": [
+              1791,
+              2378
+            ],
+            "wallPx": [
+              903,
+              1200
+            ],
+            "wallSmPx": [
+              527,
+              700
+            ]
+          },
+          "widthCm": 81.28,
+          "heightCm": 121.92,
+          "widthIn": 32,
+          "heightIn": 48,
+          "imageCm": [
+            81.28,
+            107.919509
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 32,
+      "heightIn": 48,
+      "framedCm": [
+        86.08,
+        112.719509
+      ],
+      "model": "assets/works/large-3/model.glb"
+    },
+    {
+      "id": "large-4",
+      "slug": "fisherman",
+      "title": "Fisherman",
+      "sizeClass": "large",
+      "rank": 4,
+      "order": 4,
+      "widthCm": 81.28,
+      "heightCm": 121.92,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 300,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/large-4/full.jpg",
+            "wall": "assets/works/large-4/wall.jpg",
+            "wallSm": "assets/works/large-4/wall-sm.jpg",
+            "thumb": "assets/works/large-4/thumb.jpg",
+            "px": [
+              1768,
+              2400
+            ],
+            "wallPx": [
+              884,
+              1200
+            ],
+            "wallSmPx": [
+              515,
+              700
+            ]
+          },
+          "widthCm": 81.28,
+          "heightCm": 121.92,
+          "widthIn": 32,
+          "heightIn": 48,
+          "imageCm": [
+            81.28,
+            110.334842
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 32,
+      "heightIn": 48,
+      "framedCm": [
+        86.08,
+        115.134842
+      ],
+      "model": "assets/works/large-4/model.glb"
+    },
+    {
+      "id": "large-5",
+      "slug": "batman",
+      "title": "Batman",
+      "sizeClass": "large",
+      "rank": 5,
+      "order": 5,
+      "widthCm": 81.28,
+      "heightCm": 121.92,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 300,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/large-5/full.jpg",
+            "wall": "assets/works/large-5/wall.jpg",
+            "wallSm": "assets/works/large-5/wall-sm.jpg",
+            "thumb": "assets/works/large-5/thumb.jpg",
+            "px": [
+              1770,
+              2400
+            ],
+            "wallPx": [
+              885,
+              1200
+            ],
+            "wallSmPx": [
+              516,
+              700
+            ]
+          },
+          "widthCm": 81.28,
+          "heightCm": 121.92,
+          "widthIn": 32,
+          "heightIn": 48,
+          "imageCm": [
+            81.28,
+            110.210169
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 32,
+      "heightIn": 48,
+      "framedCm": [
+        86.08,
+        115.010169
+      ],
+      "model": "assets/works/large-5/model.glb"
+    },
+    {
+      "id": "large-6",
+      "slug": "monstera",
+      "title": "Monstera",
+      "sizeClass": "large",
+      "rank": 6,
+      "order": 6,
+      "widthCm": 81.28,
+      "heightCm": 121.92,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 300,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/large-6/full.jpg",
+            "wall": "assets/works/large-6/wall.jpg",
+            "wallSm": "assets/works/large-6/wall-sm.jpg",
+            "thumb": "assets/works/large-6/thumb.jpg",
+            "px": [
+              1735,
+              2400
+            ],
+            "wallPx": [
+              867,
+              1200
+            ],
+            "wallSmPx": [
+              506,
+              700
+            ]
+          },
+          "widthCm": 81.28,
+          "heightCm": 121.92,
+          "widthIn": 32,
+          "heightIn": 48,
+          "imageCm": [
+            81.28,
+            112.433429
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 32,
+      "heightIn": 48,
+      "framedCm": [
+        86.08,
+        117.233429
+      ],
+      "model": "assets/works/large-6/model.glb"
+    },
+    {
+      "id": "medium-1",
+      "slug": "tsukasa-yuzaki",
+      "title": "Tsukasa Yuzaki",
+      "sizeClass": "medium",
+      "rank": 1,
+      "order": 7,
+      "widthCm": 45.72,
+      "heightCm": 60.96,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 100,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/medium-1/full.jpg",
+            "wall": "assets/works/medium-1/wall.jpg",
+            "wallSm": "assets/works/medium-1/wall-sm.jpg",
+            "thumb": "assets/works/medium-1/thumb.jpg",
+            "px": [
+              697,
+              927
+            ],
+            "wallPx": [
+              697,
+              927
+            ],
+            "wallSmPx": [
+              526,
+              700
+            ]
+          },
+          "widthCm": 45.72,
+          "heightCm": 60.96,
+          "widthIn": 18,
+          "heightIn": 24,
+          "imageCm": [
+            45.72,
+            60.806944
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 18,
+      "heightIn": 24,
+      "framedCm": [
+        50.52,
+        65.606944
+      ],
+      "model": "assets/works/medium-1/model.glb"
+    },
+    {
+      "id": "medium-2",
+      "slug": "cityscape",
+      "title": "Cityscape",
+      "sizeClass": "medium",
+      "rank": 2,
+      "order": 8,
+      "widthCm": 45.72,
+      "heightCm": 60.96,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 100,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/medium-2/full.jpg",
+            "wall": "assets/works/medium-2/wall.jpg",
+            "wallSm": "assets/works/medium-2/wall-sm.jpg",
+            "thumb": "assets/works/medium-2/thumb.jpg",
+            "px": [
+              1672,
+              2400
+            ],
+            "wallPx": [
+              836,
+              1200
+            ],
+            "wallSmPx": [
+              487,
+              700
+            ]
+          },
+          "widthCm": 45.72,
+          "heightCm": 60.96,
+          "widthIn": 18,
+          "heightIn": 24,
+          "imageCm": [
+            42.4688,
+            60.96
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 18,
+      "heightIn": 24,
+      "framedCm": [
+        47.2688,
+        65.76
+      ],
+      "model": "assets/works/medium-2/model.glb"
+    },
+    {
+      "id": "medium-3",
+      "slug": "bridge",
+      "title": "Bridge",
+      "sizeClass": "medium",
+      "rank": 3,
+      "order": 9,
+      "widthCm": 45.72,
+      "heightCm": 60.96,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 100,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/medium-3/full.jpg",
+            "wall": "assets/works/medium-3/wall.jpg",
+            "wallSm": "assets/works/medium-3/wall-sm.jpg",
+            "thumb": "assets/works/medium-3/thumb.jpg",
+            "px": [
+              1677,
+              2400
+            ],
+            "wallPx": [
+              838,
+              1200
+            ],
+            "wallSmPx": [
+              489,
+              700
+            ]
+          },
+          "widthCm": 45.72,
+          "heightCm": 60.96,
+          "widthIn": 18,
+          "heightIn": 24,
+          "imageCm": [
+            42.5958,
+            60.96
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 18,
+      "heightIn": 24,
+      "framedCm": [
+        47.3958,
+        65.76
+      ],
+      "model": "assets/works/medium-3/model.glb"
+    },
+    {
+      "id": "medium-4",
+      "slug": "under-the-water",
+      "title": "Under the water",
+      "sizeClass": "medium",
+      "rank": 4,
+      "order": 10,
+      "widthCm": 45.72,
+      "heightCm": 60.96,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 100,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/medium-4/full.jpg",
+            "wall": "assets/works/medium-4/wall.jpg",
+            "wallSm": "assets/works/medium-4/wall-sm.jpg",
+            "thumb": "assets/works/medium-4/thumb.jpg",
+            "px": [
+              1798,
+              2400
+            ],
+            "wallPx": [
+              899,
+              1200
+            ],
+            "wallSmPx": [
+              524,
+              700
+            ]
+          },
+          "widthCm": 45.72,
+          "heightCm": 60.96,
+          "widthIn": 18,
+          "heightIn": 24,
+          "imageCm": [
+            45.6692,
+            60.96
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 18,
+      "heightIn": 24,
+      "framedCm": [
+        50.4692,
+        65.76
+      ],
+      "model": "assets/works/medium-4/model.glb"
+    },
+    {
+      "id": "medium-5",
+      "slug": "abstract",
+      "title": "Abstract",
+      "sizeClass": "medium",
+      "rank": 5,
+      "order": 11,
+      "widthCm": 95.44,
+      "heightCm": 60.96,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 200,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/medium-5/p1-full.jpg",
+            "wall": "assets/works/medium-5/p1-wall.jpg",
+            "wallSm": "assets/works/medium-5/p1-wall-sm.jpg",
+            "thumb": "assets/works/medium-5/p1-thumb.jpg",
+            "px": [
+              1067,
+              1672
+            ],
+            "wallPx": [
+              765,
+              1200
+            ],
+            "wallSmPx": [
+              446,
+              700
+            ]
+          },
+          "widthCm": 45.72,
+          "heightCm": 60.96,
+          "widthIn": 18,
+          "heightIn": 24,
+          "imageCm": [
+            38.902105,
+            60.96
+          ]
+        },
+        {
+          "image": {
+            "full": "assets/works/medium-5/p2-full.jpg",
+            "wall": "assets/works/medium-5/p2-wall.jpg",
+            "wallSm": "assets/works/medium-5/p2-wall-sm.jpg",
+            "thumb": "assets/works/medium-5/p2-thumb.jpg",
+            "px": [
+              1066,
+              1691
+            ],
+            "wallPx": [
+              756,
+              1200
+            ],
+            "wallSmPx": [
+              441,
+              700
+            ]
+          },
+          "widthCm": 45.72,
+          "heightCm": 60.96,
+          "widthIn": 18,
+          "heightIn": 24,
+          "imageCm": [
+            38.428953,
+            60.96
+          ]
+        }
+      ],
+      "gapCm": 4,
+      "widthIn": 37.574803,
+      "heightIn": 24,
+      "framedCm": [
+        90.931058,
+        65.76
+      ],
+      "model": "assets/works/medium-5/model.glb"
+    },
+    {
+      "id": "small-1",
+      "slug": "anime",
+      "title": "Anime",
+      "sizeClass": "small",
+      "rank": 1,
+      "order": 12,
+      "widthCm": 22.86,
+      "heightCm": 30.48,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 50,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/small-1/full.jpg",
+            "wall": "assets/works/small-1/wall.jpg",
+            "wallSm": "assets/works/small-1/wall-sm.jpg",
+            "thumb": "assets/works/small-1/thumb.jpg",
+            "px": [
+              1080,
+              1454
+            ],
+            "wallPx": [
+              891,
+              1200
+            ],
+            "wallSmPx": [
+              520,
+              700
+            ]
+          },
+          "widthCm": 22.86,
+          "heightCm": 30.48,
+          "widthIn": 9,
+          "heightIn": 12,
+          "imageCm": [
+            22.63989,
+            30.48
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 9,
+      "heightIn": 12,
+      "framedCm": [
+        27.43989,
+        35.28
+      ],
+      "model": "assets/works/small-1/model.glb"
+    },
+    {
+      "id": "small-2",
+      "slug": "nature",
+      "title": "Nature",
+      "sizeClass": "small",
+      "rank": 2,
+      "order": 13,
+      "widthCm": 25.4,
+      "heightCm": 25.4,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 50,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/small-2/full.jpg",
+            "wall": "assets/works/small-2/wall.jpg",
+            "wallSm": "assets/works/small-2/wall-sm.jpg",
+            "thumb": "assets/works/small-2/thumb.jpg",
+            "px": [
+              836,
+              836
+            ],
+            "wallPx": [
+              836,
+              836
+            ],
+            "wallSmPx": [
+              700,
+              700
+            ]
+          },
+          "widthCm": 25.4,
+          "heightCm": 25.4,
+          "widthIn": 10,
+          "heightIn": 10,
+          "imageCm": [
+            25.4,
+            25.4
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 10,
+      "heightIn": 10,
+      "framedCm": [
+        30.2,
+        30.2
+      ],
+      "model": "assets/works/small-2/model.glb"
+    },
+    {
+      "id": "small-3",
+      "slug": "shoyo-hinata",
+      "title": "Shoyo Hinata",
+      "sizeClass": "small",
+      "rank": 3,
+      "order": 14,
+      "widthCm": 22.86,
+      "heightCm": 30.48,
+      "sizeConfirmed": true,
+      "sizeUnit": "in",
+      "medium": null,
+      "year": null,
+      "price": 50,
+      "currency": "EUR",
+      "status": "available",
+      "description": "",
+      "panels": [
+        {
+          "image": {
+            "full": "assets/works/small-3/full.jpg",
+            "wall": "assets/works/small-3/wall.jpg",
+            "wallSm": "assets/works/small-3/wall-sm.jpg",
+            "thumb": "assets/works/small-3/thumb.jpg",
+            "px": [
+              997,
+              1351
+            ],
+            "wallPx": [
+              885,
+              1200
+            ],
+            "wallSmPx": [
+              516,
+              700
+            ]
+          },
+          "widthCm": 22.86,
+          "heightCm": 30.48,
+          "widthIn": 9,
+          "heightIn": 12,
+          "imageCm": [
+            22.493383,
+            30.48
+          ]
+        }
+      ],
+      "gapCm": 0,
+      "widthIn": 9,
+      "heightIn": 12,
+      "framedCm": [
+        27.293383,
+        35.28
+      ],
+      "model": "assets/works/small-3/model.glb"
+    }
+  ]
+}

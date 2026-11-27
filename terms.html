@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Terms of service — Kirtana</title>
+    <meta name="description" content="Terms for Kirtana's newsletter." />
+    <meta name="theme-color" content="#EEEDE8" />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="assets/brand/signature.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/newsletter.css" />
+    <link rel="stylesheet" href="css/paint-cursor.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the text</a>
+
+    <header class="site-header">
+      <a class="site-header__mark" href="index.html" aria-label="Kirtana, home">
+        <img src="assets/brand/signature.png" alt="Kirtana" width="1200" height="1124" />
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#wall">Wall</a>
+        <a href="index.html#rooms">Rooms</a>
+        <a href="index.html#about">Meet the artist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false">
+        Sound <span class="sound-toggle__state">off</span>
+      </button>
+    </header>
+
+    <main class="legal" id="main">
+      <h1>Terms of service</h1>
+      <p class="legal__updated">Newsletter · Draft, November 2026</p>
+
+      <div class="legal__draft" role="note" aria-label="Draft notice">
+        <p><strong>Draft, not yet checked.</strong> This text was written as a starting point and is not legal advice. Kirtana, please have it checked before the newsletter goes live, and fill in the parts marked “TODO”.</p>
+        <ul>
+          <li>Websites run from Germany with a commercial purpose (selling paintings counts) generally need an <strong>Impressum</strong> (legal notice under § 5 DDG) with your full name, a postal address you can be reached at, and an email address. This site does not have one yet.</li>
+          <li>These terms cover the newsletter only. If you later sell through the site directly (online checkout), you will also need terms of sale and a withdrawal notice (Widerrufsbelehrung) for buyers in the EU.</li>
+        </ul>
+      </div>
+
+      <section aria-labelledby="who">
+        <h2 id="who">Who sends the newsletter</h2>
+        <p>Kirtana Bhat, an artist based in Germany. Email: <a data-site-email href="contact.html">the contact page</a>. <span class="todo">TODO: postal address (the same one as in the Impressum).</span></p>
+      </section>
+
+      <section aria-labelledby="what">
+        <h2 id="what">What you sign up for</h2>
+        <p>The newsletter is free. It brings occasional emails about Kirtana’s latest work, limited-time offers, exclusive early access to new paintings and similar news. There is no fixed schedule.</p>
+        <p>By signing up you agree to receive these marketing emails at the address you give, and you confirm that the address is yours.</p>
+      </section>
+
+      <section aria-labelledby="offers">
+        <h2 id="offers">Offers and early access</h2>
+        <p>Each offer states what it covers and how long it runs. Paintings are one of a kind, so early access and offers depend on the work still being available. A purchase is agreed individually with Kirtana by email; signing up for the newsletter does not create any obligation to buy, and your statutory rights as a consumer are not affected.</p>
+      </section>
+
+      <section aria-labelledby="unsubscribe">
+        <h2 id="unsubscribe">Unsubscribing</h2>
+        <p>You can unsubscribe at any time with the link at the bottom of every newsletter, or by writing to <a data-site-email href="contact.html">the contact page</a>. How your address is handled is explained in the <a href="privacy.html">privacy policy</a>.</p>
+      </section>
+
+      <section aria-labelledby="images">
+        <h2 id="images">Paintings and images</h2>
+        <p>The paintings and their photographs on this site and in the newsletter are Kirtana’s work and protected by copyright. Please ask before reusing them; sharing a link is always welcome.</p>
+      </section>
+
+      <section aria-labelledby="changes">
+        <h2 id="changes">Changes</h2>
+        <p>These terms may be updated, for example when a newsletter service is connected. The date at the top shows the current version; important changes will be mentioned in the newsletter.</p>
+      </section>
+
+      <section aria-labelledby="law">
+        <h2 id="law">Applicable law</h2>
+        <p>German law applies. If you are a consumer living in another country, the mandatory consumer protection rules of that country still apply to you.</p>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span class="num">2026</span> Kirtana</span>
+      <div class="site-footer__socials" data-socials hidden></div>
+      <a href="privacy.html">Privacy policy</a>
+      <a href="index.html">Back to the paintings</a>
+    </footer>
+
+    <script type="module">
+      import { mountSoundToggle } from './js/sound.js';
+      import { loadSite } from './js/data.js';
+      import { mountSocials, mountEmails } from './js/footer.js';
+      mountSoundToggle();
+      loadSite().then((site) => { mountSocials(site); mountEmails(site); }).catch((err) => console.error(err));
+    </script>
+    <script type="module" src="js/paint-cursor.js"></script>
+  </body>
+</html>

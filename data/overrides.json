@@ -1,0 +1,17 @@
+{
+  "_readme": "Edits merged over generated values by tools/build-works.mjs. Key = work id (see data/works.json, e.g. \"large-1\", \"medium-5\"). Fields (all optional): title, slug, medium (e.g. \"Watercolour on paper\"), year (number), price (number, in currency), currency (\"EUR\"), status (\"available\" | \"reserved\" | \"sold\"), description (text). Real size: either heightIn + widthIn (inches; the site then shows inches, with cm as secondary) or heightCm + widthCm (cm). Giving a size sets sizeConfirmed true unless you add \"sizeConfirmed\": false. Multi-panel works: per-panel sizes in panels [{\"heightIn\":…, \"widthIn\":…}] (or …Cm) plus gapCm; price is for the whole set. Example: \"large-1\": { \"medium\": \"Acrylic on canvas\", \"year\": 2024, \"price\": 480, \"heightIn\": 36, \"widthIn\": 24 }. After editing, rerun: node tools/build-works.mjs",
+  "large-1": {"heightIn":72,"widthIn":48,"price":600,"currency":"EUR","status":"available"},
+  "large-2": {"heightIn":48,"widthIn":32,"price":300,"currency":"EUR","status":"available"},
+  "large-3": {"heightIn":48,"widthIn":32,"price":300,"currency":"EUR","status":"available"},
+  "large-4": {"heightIn":48,"widthIn":32,"price":300,"currency":"EUR","status":"available"},
+  "large-5": {"heightIn":48,"widthIn":32,"price":300,"currency":"EUR","status":"available"},
+  "large-6": {"title":"Monstera","heightIn":48,"widthIn":32,"price":300,"currency":"EUR","status":"available"},
+  "medium-1": {"title":"Tsukasa Yuzaki","heightIn":24,"widthIn":18,"price":100,"currency":"EUR","status":"available"},
+  "medium-2": {"heightIn":24,"widthIn":18,"price":100,"currency":"EUR","status":"available"},
+  "medium-3": {"heightIn":24,"widthIn":18,"price":100,"currency":"EUR","status":"available"},
+  "medium-4": {"title":"Under the water","heightIn":24,"widthIn":18,"price":100,"currency":"EUR","status":"available"},
+  "medium-5": {"panels":[{"heightIn":24,"widthIn":18},{"heightIn":24,"widthIn":18}],"gapCm":4,"price":200,"currency":"EUR","status":"available"},
+  "small-1": {"heightIn":12,"widthIn":9,"price":50,"currency":"EUR","status":"available"},
+  "small-2": {"title":"Nature","heightIn":10,"widthIn":10,"price":50,"currency":"EUR","status":"available"},
+  "small-3": {"title":"Shoyo Hinata","heightIn":12,"widthIn":9,"price":50,"currency":"EUR","status":"available"}
+}

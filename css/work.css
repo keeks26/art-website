@@ -1,0 +1,498 @@
+/*
+  Kirtana — painting page (work.html) + "Step inside" room overlay + "See it on your wall" dialog.
+  Tokens, fonts, header, footer and the status dot come from css/base.css.
+*/
+
+/* ---------- Page layout ---------- */
+.work {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(280px, 360px);
+  grid-template-areas:
+    "stage label"
+    "pager pager";
+  column-gap: clamp(32px, 6vw, 112px);
+  padding: clamp(24px, 5vh, 56px) var(--gutter) 0;
+  min-height: calc(100vh - var(--header-h));
+}
+
+.work__stage {
+  grid-area: stage;
+  display: grid;
+  place-items: center;
+  min-height: min(78vh, 900px);
+  padding: clamp(8px, 3vh, 40px) 0 clamp(24px, 5vh, 56px);
+}
+
+/*
+  The painting in its black floater frame, as large as the viewport allows. Sizes are real
+  centimetres scaled by --cm (one cm of the framed work, in px): 0.6 cm dark shadow gap,
+  1.8 cm satin-black face, even on all four sides around the photo (never cropped).
+  --fw / --fh = framed size in cm.
+*/
+.work__art {
+  --frame-h: min(calc(100vh - var(--header-h) - 120px), 980px);
+  --cm: calc(100cqw / var(--fw));
+  container-type: inline-size;
+  display: flex;
+  align-items: center;
+  width: min(100%, calc(var(--frame-h) * var(--fw) / var(--fh)));
+}
+.work__frame {
+  flex: var(--pfw) 1 0;
+  min-width: 0;
+  display: block;
+  padding: calc(1.8 * var(--cm));
+  background: #151516;
+  /* a moulding lit from the top-left, casting a shadow on the wall */
+  box-shadow:
+    inset 1px 1px 0 rgba(255, 255, 255, .16),
+    inset -1px -1px 0 rgba(0, 0, 0, .55),
+    0 1px 1px rgba(18, 22, 31, .14),
+    3px 8px 10px rgba(18, 22, 31, .12),
+    10px 26px 40px -8px rgba(18, 22, 31, .22);
+}
+.work__frame + .work__frame { margin-left: calc(var(--gap-cm) * var(--cm)); }
+.work__mat {
+  display: block;
+  padding: calc(.6 * var(--cm));
+  background: #0b0b0c;
+  box-shadow: inset 0 calc(.3 * var(--cm)) calc(.4 * var(--cm)) rgba(0, 0, 0, .6);
+}
+.work__img { width: 100%; height: auto; background: var(--wall-shade); }
+
+/* ---------- Wall label ---------- */
+.work__label {
+  grid-area: label;
+  align-self: center;
+  padding: clamp(8px, 3vh, 40px) 0 clamp(32px, 6vh, 64px);
+  max-width: 360px;
+}
+.work__artist { font-size: 15px; font-weight: 500; color: var(--ink); }
+.work__title {
+  font: 400 clamp(34px, 3.6vw, 46px)/1.05 var(--font-display);
+  margin: 6px 0 14px;
+  text-wrap: balance;
+}
+.work__meta, .work__size { font-size: 15px; color: var(--ink-soft); }
+.work__meta[hidden] { display: none; }
+
+.work__sale {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px;
+  margin: 22px 0 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--leaf);
+  width: min(100%, 300px);
+}
+.work__price { font-size: 19px; font-weight: 500; }
+.work__sale .status { font-size: 15px; color: var(--ink-soft); }
+
+.work__buy {
+  display: flex; align-items: center; justify-content: center;
+  width: min(100%, 300px);
+  min-height: 50px;
+  padding: 12px 20px;
+  background: var(--ink); color: var(--wall);
+  font-size: 16px; font-weight: 500; text-decoration: none;
+  transition: background-color .3s var(--ease);
+}
+.work__buy:hover { background: var(--cobalt); }
+.work__buy:focus-visible { outline-offset: 4px; }
+
+.work__see {
+  display: grid; gap: 0;
+  margin: 28px 0 24px;
+  border-top: 1px solid var(--hairline);
+}
+.work__action {
+  display: grid; gap: 2px; text-align: left;
+  padding: 14px 28px 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  position: relative;
+}
+.work__action::after {
+  content: "→"; position: absolute; right: 2px; top: 14px;
+  color: var(--ink-soft);
+  transition: transform .35s var(--ease), color .35s var(--ease);
+}
+.work__action:hover::after { transform: translateX(4px); color: var(--cobalt); }
+.work__action-title { font-size: 17px; font-weight: 500; color: var(--ink); }
+.work__action-note { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
+.work__action[aria-busy="true"] .work__action-title::after { content: " …"; }
+.work__alert { font-size: 14px; color: var(--sold); margin-top: 10px; }
+
+.work__note { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }
+.work__note[hidden], .work__story[hidden] { display: none; }
+.work__story { margin-top: 28px; font-size: 16px; line-height: 1.7; max-width: 60ch; }
+.work__story p + p { margin-top: .9em; }
+
+/* ---------- Previous / next ---------- */
+.work__pager {
+  grid-area: pager;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 20px;
+  padding: 28px 0 56px;
+  border-top: 1px solid var(--hairline);
+}
+.work__pager-link {
+  display: flex; align-items: center; gap: 14px;
+  color: var(--ink); text-decoration: none;
+}
+.work__pager-link--next { justify-content: flex-end; text-align: right; }
+.work__pager-link--next img { order: 2; }
+.work__pager-link img {
+  width: auto; height: 64px; max-width: 72px; object-fit: cover;
+  box-shadow: 0 1px 2px rgba(18, 22, 31, .12), 2px 6px 12px rgba(18, 22, 31, .10);
+}
+.work__pager-text { display: grid; }
+.work__pager-dir { font-size: 13px; color: var(--ink-soft); }
+.work__pager-title { font: 400 20px/1.2 var(--font-display); }
+.work__pager-link:hover .work__pager-title { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .2em; }
+.work__pager-wall { font-size: 14px; color: var(--ink-soft); }
+
+/* ---------- Not found ---------- */
+.work--missing { display: grid; place-items: center; grid-template-columns: 1fr; grid-template-areas: none; }
+.work__missing { max-width: 34ch; padding: 12vh 0; }
+.work__missing p { color: var(--ink-soft); margin-bottom: 18px; }
+
+/* ---------- Small screens ---------- */
+@media (max-width: 860px) {
+  .work {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "stage" "label" "pager";
+    padding-top: 12px;
+  }
+  .work__stage { min-height: 0; padding: 8px 0 28px; }
+  .work__art { --frame-h: min(64vh, 640px); }
+  .work__label { max-width: none; padding-top: 0; }
+  .work__buy, .work__sale { width: 100%; }
+  .work__pager { grid-template-columns: 1fr 1fr; }
+  .work__pager-wall { grid-column: 1 / -1; grid-row: 2; justify-self: center; }
+  .work__pager-title { font-size: 17px; }
+  .work__pager-link img { height: 52px; }
+}
+
+/* ---------- Room overlay ---------- */
+html.room-open, html.room-open body { overflow: hidden; }
+
+.room {
+  --room-ink: #E8E7E2;
+  --room-soft: rgba(232, 231, 226, .62);
+  --room-line: rgba(232, 231, 226, .26);
+  position: fixed; inset: 0; z-index: 100;
+  color: var(--room-ink);
+  font-size: 14px;
+  overscroll-behavior: contain;
+  touch-action: none;
+  user-select: none; -webkit-user-select: none;
+}
+.room::before {
+  content: ""; position: absolute; inset: 0;
+  background: var(--night);
+  opacity: 0;
+  transition: opacity .45s var(--ease);
+}
+.room.is-open::before { opacity: .94; }
+.room:not(.is-open) { pointer-events: none; }
+.room:not(.is-open) > * { opacity: 0; transition: opacity .3s var(--ease); }
+
+.room__canvas {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  opacity: 0; transition: opacity .2s linear;
+  cursor: grab; outline: none;
+}
+.room__canvas:active { cursor: grabbing; }
+.room.is-live .room__canvas { opacity: 1; }
+.room.is-entering .room__canvas { cursor: default; }
+
+/* The page image, pinned in place until the pigment takes over. */
+.room__ghost { position: absolute; inset: 0; pointer-events: none; }
+.room__ghost-item { position: absolute; box-sizing: border-box; margin: 0 !important; }
+.room__ghost.is-gone { opacity: 0; transition: opacity .25s linear; }
+
+/* Edge scrims keep the text legible over any room. */
+.room.is-live::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(10, 12, 17, .55), rgba(10, 12, 17, 0) 110px),
+    linear-gradient(to top, rgba(10, 12, 17, .6), rgba(10, 12, 17, 0) 150px);
+}
+
+.room__top, .room__label, .room__nav, .room__tools, .room__credit, .room__hint, .room__loading, .room__error, .room__picker {
+  position: absolute; z-index: 2;
+}
+
+.room__top {
+  top: 0; left: 0; right: 0;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px clamp(16px, 3vw, 32px);
+}
+.room__home { display: block; color: var(--room-ink); text-decoration: none; font: 400 20px/1 var(--font-display); }
+/* The pen signature is nearly square (1200 × 1124), so it needs more height than a wordmark to read. */
+.room__home img { height: 56px; width: auto; margin: -8px 0; }
+.room__home img + .room__home-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.room__top-right { display: flex; gap: 8px; }
+
+.room__btn {
+  display: inline-flex; align-items: center; gap: 10px;
+  min-height: 40px; padding: 8px 14px;
+  color: var(--room-ink); font-size: 14px; font-weight: 500;
+  border: 1px solid var(--room-line);
+  background: rgba(10, 12, 17, .45);
+  transition: border-color .25s var(--ease), background-color .25s var(--ease);
+}
+.room__btn:hover { border-color: rgba(232, 231, 226, .7); background: rgba(10, 12, 17, .7); }
+.room__btn:disabled, .room__btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.room :focus-visible { outline: 2px solid #9DB4E8; outline-offset: 2px; }
+.room__sound[aria-pressed="false"] { color: var(--room-soft); }
+
+.room__loading {
+  left: 50%; bottom: clamp(32px, 9vh, 80px);
+  transform: translateX(-50%);
+  width: min(300px, 80vw);
+  transition: opacity .3s var(--ease);
+}
+.room__loading.is-done { opacity: 0; pointer-events: none; }
+.room__loading-line { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 10px; font-variant-numeric: tabular-nums; }
+.room__pct { color: var(--room-soft); }
+.room__bar { height: 1px; background: var(--room-line); overflow: hidden; }
+.room__bar span {
+  display: block; height: 100%; background: var(--leaf);
+  transform: scaleX(0); transform-origin: 0 50%;
+  transition: transform .25s linear;
+}
+
+/* The wall label: a local dark scrim behind it plus a soft text shadow keep it readable over any wall. */
+.room__label {
+  left: clamp(16px, 3vw, 32px); bottom: clamp(18px, 3vh, 28px);
+  max-width: 30ch;
+  text-shadow: 0 1px 2px rgba(10, 12, 17, .9), 0 0 14px rgba(10, 12, 17, .7);
+}
+.room__label::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -100px -200px -40px -60px;
+  background: radial-gradient(farthest-side at 18% 70%, rgba(10, 12, 17, .82), rgba(10, 12, 17, .74) 55%, rgba(10, 12, 17, 0));
+}
+.room__title { font: 400 22px/1.15 var(--font-display); }
+.room__size { color: rgba(232, 231, 226, .9); margin-top: 4px; }
+.room__sale { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: baseline; margin-top: 6px; }
+.room__sale .status { color: rgba(232, 231, 226, .9); }
+.room__actions { display: flex; flex-wrap: wrap; gap: 4px 18px; margin-top: 8px; }
+.room__sale[hidden], .room__actions[hidden], .room__picker[hidden] { display: none; }
+.room__link { color: var(--room-ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--room-line); text-underline-offset: .25em; }
+.room__link:hover { text-decoration-color: currentColor; }
+.room__link--primary { text-decoration-color: var(--leaf); }
+.room__short { display: none; }
+/* A wanted work that fits no wall here: a quiet note, then the rooms where it does fit. */
+.room__misfit { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--room-line); font-size: 13.5px; line-height: 1.4; color: #F3D9AE; }
+.room__misfit-rooms { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 14px; margin-top: 4px; }
+.room__misfit-room {
+  min-height: 32px; padding: 0; color: var(--room-ink); font-weight: 500;
+  text-decoration: underline; text-decoration-color: var(--leaf); text-underline-offset: .25em;
+}
+.room__misfit-room:hover { text-decoration-color: currentColor; }
+.room__misfit[hidden], .room__misfit-rooms[hidden] { display: none; }
+
+.room__nav {
+  left: 50%; bottom: clamp(18px, 3vh, 28px); transform: translateX(-50%);
+  display: grid; grid-template-columns: auto auto auto; align-items: center; gap: 6px;
+}
+.room__nav[hidden], .room__tools[hidden], .room__error[hidden] { display: none; }
+.room__arrow { min-width: 40px; justify-content: center; padding: 8px 10px; }
+.room__dots { display: flex; gap: 2px; padding: 0 4px; }
+.room__dot {
+  display: inline-flex; align-items: center; gap: 8px;
+  min-height: 40px; padding: 8px 10px;
+  color: var(--room-soft); font-size: 14px;
+}
+.room__dot-mark {
+  width: 6px; height: 6px; border-radius: 50%;
+  border: 1px solid currentColor;
+  transition: background-color .3s var(--ease);
+}
+.room__dot[aria-current="true"] { color: var(--room-ink); }
+.room__dot[aria-current="true"] .room__dot-mark { background: var(--leaf); border-color: var(--leaf); }
+.room__dot:hover { color: var(--room-ink); }
+.room__switch-status {
+  grid-column: 1 / -1; text-align: center; min-height: 1.4em;
+  color: var(--room-soft); font-size: 13px; font-variant-numeric: tabular-nums;
+  position: absolute; bottom: 100%; left: 0; right: 0; margin-bottom: 6px;
+}
+
+.room__tools {
+  right: clamp(16px, 3vw, 32px); bottom: clamp(40px, 3vh + 22px, 52px);
+  display: flex; gap: 8px;
+}
+/* A small wall rocker switch. */
+.room__switch {
+  position: relative; width: 14px; height: 20px;
+  border: 1px solid currentColor; border-radius: 2px;
+}
+.room__switch::after {
+  content: ""; position: absolute; left: 2px; right: 2px; top: 2px; height: 8px;
+  background: currentColor; border-radius: 1px;
+  transition: transform .3s var(--ease);
+}
+.room__lights[aria-pressed="false"] .room__switch::after { transform: translateY(6px); }
+.room__lights[aria-pressed="false"] { color: #F3D9AE; }
+
+.room__credit {
+  right: clamp(16px, 3vw, 32px); bottom: 10px;
+  max-width: min(60ch, 46vw);
+  font-size: 11.5px; line-height: 1.4; color: var(--room-soft); text-align: right;
+}
+.room__credit a { color: inherit; }
+
+.room__hint {
+  left: 50%; top: 72px; transform: translate(-50%, -6px);
+  padding: 8px 14px; background: rgba(10, 12, 17, .55);
+  color: var(--room-ink); font-size: 13px; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity .6s var(--ease), transform .6s var(--ease);
+}
+.room__hint.is-visible { opacity: 1; transform: translate(-50%, 0); }
+
+.room__error {
+  left: 50%; top: 50%; transform: translate(-50%, -50%);
+  width: min(440px, calc(100vw - 40px));
+  display: grid; gap: 12px; justify-items: start;
+  color: var(--room-ink); font-size: 15px; line-height: 1.6;
+}
+.room__error-title { font: 400 26px/1.2 var(--font-display); }
+.room.has-error .room__label { display: none; }
+.room.is-open.has-error::before { opacity: .98; }
+
+/* Painting picker: a strip of every work, above the room controls. */
+.room__picker {
+  left: 50%; bottom: 112px; transform: translateX(-50%);
+  width: min(720px, calc(100vw - 680px));
+  padding: 12px 14px 10px;
+  background: rgba(10, 12, 17, .78);
+  border: 1px solid var(--room-line);
+}
+.room__picker-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.room__segs { display: inline-flex; border: 1px solid var(--room-line); }
+.room__seg { padding: 6px 12px; font-size: 13px; color: var(--room-soft); white-space: nowrap; }
+.room__seg + .room__seg { border-left: 1px solid var(--room-line); }
+.room__seg[aria-pressed="true"] { color: var(--room-ink); background: rgba(232, 231, 226, .12); }
+.room__done { font-size: 13px; font-weight: 500; color: var(--room-ink); padding: 6px 4px; text-decoration: underline; text-decoration-color: var(--room-line); text-underline-offset: .25em; }
+.room__walls { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; font-size: 12.5px; }
+.room__walls-label { color: var(--room-soft); margin-right: 2px; }
+.room__wall {
+  padding: 4px 9px; color: var(--room-soft); white-space: nowrap;
+  border: 1px solid transparent;
+}
+.room__wall:hover { color: var(--room-ink); }
+.room__wall[aria-pressed="true"] { color: var(--room-ink); border-color: var(--leaf); }
+.room__strip {
+  display: flex; gap: 10px; margin-top: 6px; padding: 4px 2px 6px;
+  overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity;
+  scrollbar-width: thin; scrollbar-color: rgba(232, 231, 226, .3) transparent;
+  touch-action: pan-x;
+}
+.room__pick {
+  flex: none; display: grid; justify-items: center; gap: 4px; width: 76px;
+  padding: 4px 2px; scroll-snap-align: start; position: relative;
+  color: var(--room-soft); font-size: 11.5px; line-height: 1.25;
+}
+.room__pick-art { display: flex; align-items: center; justify-content: center; gap: 2px; height: 64px; }
+/* Thin black frame (scaled-down floater) around each thumbnail; the photo is never cropped. */
+.room__pick-art img {
+  height: calc(100% - 8px); width: auto; box-sizing: content-box;
+  border: 3px solid #151516; padding: 1px; background: #0b0b0c;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, .55);
+}
+.room__pick-art:has(img + img) img { height: 40px; }
+.room__pick-title { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.room__pick:hover { color: var(--room-ink); }
+.room__pick[aria-pressed="true"] { color: var(--room-ink); }
+.room__pick[aria-pressed="true"] .room__pick-art { outline: 2px solid var(--leaf); outline-offset: 3px; }
+/* Already hanging on another wall of this room. */
+.room__pick.is-hung::after {
+  content: ""; position: absolute; top: 2px; right: 6px; width: 6px; height: 6px; border-radius: 50%;
+  background: rgba(232, 231, 226, .8);
+}
+/* Fits no wall in this room: dimmed, still clickable (it says where it fits). */
+.room__pick.is-misfit { color: rgba(232, 231, 226, .45); }
+.room__pick.is-misfit .room__pick-art { opacity: .4; }
+.room__note { margin-top: 4px; min-height: 1.4em; font-size: 12.5px; color: #F3D9AE; }
+.room.is-picking .room__hint { visibility: hidden; }
+
+@media (max-width: 1180px) and (min-width: 721px) {
+  .room__picker { left: 24px; right: 24px; width: auto; transform: none; }
+  .room.is-picking .room__label { visibility: hidden; }
+  .room__tools { bottom: 72px; }
+}
+
+@media (max-width: 720px) {
+  .room__home img { height: 44px; margin: -6px 0; }
+  .room__label { bottom: auto; top: 74px; }
+  .room__label::before { inset: -20px -24px -24px -30px; background: radial-gradient(closest-side at 30% 50%, rgba(10, 12, 17, .55), rgba(10, 12, 17, 0)); }
+  .room.is-live::after {
+    background:
+      linear-gradient(to bottom, rgba(10, 12, 17, .62), rgba(10, 12, 17, 0) 170px),
+      linear-gradient(to top, rgba(10, 12, 17, .62), rgba(10, 12, 17, 0) 190px);
+  }
+  .room__size { color: rgba(232, 231, 226, .82); }
+  .room__title { font-size: 18px; }
+  .room__nav { bottom: 94px; }
+  .room__dot-name { display: none; white-space: nowrap; }
+  .room__dot[aria-current="true"] .room__dot-name { display: inline; }
+  .room__tools { left: 16px; right: 16px; bottom: 40px; justify-content: space-between; gap: 6px; }
+  .room__credit { left: 16px; right: 16px; bottom: 6px; max-width: none; text-align: center; font-size: 10.5px; }
+  .room__tools .room__btn { flex: 1; justify-content: center; padding: 8px 6px; gap: 8px; }
+  .room__long { display: none; }
+  .room__short { display: inline; }
+  .room__hint { top: auto; bottom: 180px; white-space: normal; width: max-content; max-width: calc(100vw - 32px); text-align: center; }
+  /* The picker becomes a bottom sheet in place of the room switcher. */
+  .room__picker { left: 0; right: 0; bottom: 88px; width: auto; transform: none; border-left: 0; border-right: 0; padding: 10px 12px 8px; }
+  .room.is-picking .room__nav { visibility: hidden; }
+  .room__pick { width: 66px; }
+  .room__pick-art { height: 54px; }
+  .room__sale, .room__actions { margin-top: 4px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .room::before, .room > *, .room__canvas, .room__ghost.is-gone, .room__hint, .room__bar span,
+  .room__switch::after, .work__action::after, .work__buy { transition: none !important; }
+}
+
+/* ---------- "See it on your wall" dialog ---------- */
+.ar {
+  width: min(880px, calc(100vw - 24px));
+  max-height: calc(100vh - 24px);
+  padding: 0; border: 0;
+  background: var(--paper); color: var(--ink);
+  box-shadow: 0 2px 6px rgba(18, 22, 31, .10), 12px 30px 60px rgba(18, 22, 31, .22);
+  display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+}
+.ar:not([open]) { display: none; }
+.ar::backdrop { background: rgba(18, 22, 31, .45); }
+.ar__stage {
+  position: relative; min-height: 420px;
+  background: var(--wall);
+  display: grid; place-items: center;
+}
+.ar__stage model-viewer { position: absolute; inset: 0; width: 100%; height: 100%; --poster-color: transparent; }
+.ar__status { color: var(--ink-soft); font-size: 14px; padding: 20px; text-align: center; }
+.ar__body { padding: 40px 32px 32px; display: grid; align-content: start; gap: 16px; }
+.ar__title { font: 400 30px/1.1 var(--font-display); }
+.ar__lead { color: var(--ink-soft); font-size: 15px; }
+.ar__go {
+  justify-self: start; min-height: 48px; padding: 12px 22px;
+  background: var(--ink); color: var(--wall); font-weight: 500;
+}
+.ar__go[hidden], .ar__qr[hidden] { display: none; }
+.ar__qr { display: grid; grid-template-columns: 132px 1fr; gap: 16px; align-items: center; margin-top: 8px; }
+.ar__qr svg { width: 132px; height: 132px; }
+.ar__qr p, .ar__note { font-size: 14px; color: var(--ink-soft); }
+.ar__close {
+  position: absolute; right: 14px; top: 12px; z-index: 2;
+  font-size: 14px; color: var(--ink-soft); padding: 6px 8px;
+}
+.ar__close:hover { color: var(--ink); }
+
+@media (max-width: 720px) {
+  .ar { grid-template-columns: 1fr; }
+  .ar__stage { min-height: 46vh; }
+  .ar__body { padding: 22px 20px 24px; }
+  .ar__qr { grid-template-columns: 1fr; }
+}

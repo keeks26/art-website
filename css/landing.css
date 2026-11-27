@@ -1,0 +1,457 @@
+/* Landing page: intro, the wall, list, rooms teaser, meet the artist. Tokens come from base.css. */
+
+body {
+  /* plaster: a faint, fine speckle over the wall colour */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .07 0 0 0 0 .08 0 0 0 0 .12 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+/* same plaster as the page, so the header doesn't read as an app bar */
+.site-header { background-color: var(--wall); background-image: inherit; }
+
+.section-title,
+.wall-head h2, .rooms h2, .about h2 {
+  font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--font-ui);
+  letter-spacing: -0.012em;
+}
+
+/* ---------- 1. Intro ---------- */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  align-items: end;
+  gap: 32px 6vw;
+  padding: clamp(24px, 4vh, 48px) var(--gutter) clamp(40px, 6vh, 72px);
+}
+.intro__signature img {
+  height: min(40vh, 340px);
+  width: auto;
+  -webkit-mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  mask-image: linear-gradient(90deg, #000 40%, transparent 60%);
+  -webkit-mask-size: 250% 100%;
+  mask-size: 250% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
+  animation: sign-wipe 1.6s cubic-bezier(.5, .08, .3, 1) .25s both;
+}
+@keyframes sign-wipe {
+  from { -webkit-mask-position: 100% 0; mask-position: 100% 0; }
+  to { -webkit-mask-position: 0 0; mask-position: 0 0; }
+}
+.intro__text { padding-bottom: 6px; animation: settle .9s var(--ease) .6s both; }
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+.intro__line {
+  font: 400 clamp(30px, 3.5vw, 52px)/1.12 var(--font-display);
+  max-width: 14ch;
+  color: var(--ink);
+}
+/* Her name stays plain ink. On hover a pastel-purple watercolour swash blooms behind it:
+   a left-to-right brush sweep (mask), with the paint settling from soft and slightly small. */
+.intro__name { position: relative; isolation: isolate; color: var(--ink); }
+.intro__name::before {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  /* the PNG (1600×520) has transparent margins and a dry-brush tail on the right: at 160% of the
+     word's width its paint runs from about -14% to 126%, so the word sits over the body of the
+     stroke, slightly left of centre, and the paint is about one line high */
+  left: -22%; width: 160%; aspect-ratio: 1600 / 520; top: 50%;
+  background: center / 100% 100% no-repeat;
+  -webkit-mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
+  mask: linear-gradient(90deg, #000 42%, transparent 58%) 100% 0 / 250% 100% no-repeat;
+  opacity: 0;
+  transform: translateY(-50%) rotate(-2deg) scale(.96);
+  filter: blur(6px);
+  /* leaving: fade out, then reset the sweep while invisible */
+  transition: opacity .4s var(--ease), -webkit-mask-position 0s .4s, mask-position 0s .4s, transform 0s .4s, filter 0s .4s;
+}
+/* the paint image is only fetched once the pointer enters the intro (landing.js adds .has-swash) */
+.intro.has-swash .intro__name::before {
+  background-image: url("../assets/brand/watercolor-swash.png");
+  background-image: image-set(url("../assets/brand/watercolor-swash.webp") type("image/webp"),
+    url("../assets/brand/watercolor-swash.png") type("image/png"));
+}
+@media (hover: hover) {
+  .intro__name:hover::before {
+    -webkit-mask-position: 0 0; mask-position: 0 0;
+    opacity: .9;
+    transform: translateY(-50%) rotate(-2deg) scale(1);
+    filter: blur(0);
+    transition: -webkit-mask-position .55s cubic-bezier(.2, .7, .3, 1), mask-position .55s cubic-bezier(.2, .7, .3, 1),
+      opacity .25s var(--ease), transform .55s var(--ease), filter .55s var(--ease);
+  }
+}
+/* "See the wall" uses the shared glass .pill (css/base.css) */
+.intro__cta { margin-top: clamp(20px, 3vh, 32px); }
+
+/* ---------- 2. The wall ---------- */
+.wall-section {
+  padding: clamp(24px, 4vh, 48px) 0 clamp(96px, 14vh, 160px);
+}
+.wall-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px clamp(24px, 4vw, 56px);
+  margin: 0 var(--gutter) clamp(32px, 5vh, 56px);
+  padding-bottom: clamp(14px, 2vh, 20px);
+  border-bottom: 1px solid rgba(18, 22, 31, .28);
+}
+
+.view-toggle { display: inline-flex; gap: 20px; }
+.view-toggle button {
+  font-size: 16px; font-weight: 500; color: var(--ink-soft);
+  padding: 4px 0; border-bottom: 1.5px solid transparent;
+  transition: color .3s var(--ease), border-color .3s var(--ease);
+}
+.view-toggle button:hover { color: var(--ink); }
+.view-toggle button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--ink); }
+
+.wall { --wall-pad: var(--gutter); padding: 0 var(--wall-pad); }
+.wall[hidden] { display: none; }
+.wall__fallback { color: var(--ink-soft); }
+
+.band + .band { margin-top: clamp(88px, 13vh, 160px); }
+.band__title {
+  font: 500 19px/1.2 var(--font-ui);
+  color: var(--ink);
+  margin-bottom: clamp(16px, 3vh, 32px);
+}
+
+/* equal columns per row, each work centred in its column */
+.hang-row {
+  position: relative;
+  display: grid; grid-auto-flow: column; grid-auto-columns: minmax(max-content, 1fr);
+  justify-items: center; align-items: start;
+  column-gap: var(--gap);
+}
+/* the shared hanging line through every row's centre (JS sets --line and each slot's offset) */
+.hang-row::before {
+  content: ""; position: absolute; top: var(--line, 50%);
+  left: calc(-1 * var(--wall-pad)); right: calc(-1 * var(--wall-pad));
+  height: 1px; background: rgba(18, 22, 31, .05);
+  pointer-events: none;
+}
+.hang-row + .hang-row { margin-top: clamp(64px, 10vh, 112px); }
+.wall--below .hang-row + .hang-row { margin-top: clamp(48px, 7vh, 80px); }
+
+.slot { flex: none; }
+.piece { position: relative; margin: 0; width: max-content; }
+
+/* the artwork */
+.work {
+  position: relative; display: flex; align-items: center; justify-content: space-between;
+  color: inherit; text-decoration: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.work:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 10px; }
+
+/* Black floater frame (spec: 0.6 cm shadow gap, 1.8 cm face, 4 cm deep, satin #151516).
+   landing.js sets the frame's outer size and --frame-gap/--frame-depth in px from the wall's px-per-cm. */
+.frame {
+  --d: var(--frame-depth, 16px);
+  /* single gallery light, top-left: a tight contact shadow plus a longer soft one, both scaled by depth */
+  --shadow-rest:
+    0 0 0 .5px rgba(0, 0, 0, .35),
+    calc(var(--d) * .07) calc(var(--d) * .1) calc(var(--d) * .12) rgba(18, 22, 31, .34),
+    calc(var(--d) * .3) calc(var(--d) * .5) calc(var(--d) * .5) calc(var(--d) * -.08) rgba(18, 22, 31, .22),
+    calc(var(--d) * .65) calc(var(--d) * 1.1) calc(var(--d) * 1.4) calc(var(--d) * -.3) rgba(18, 22, 31, .16);
+  --shadow-lift:
+    0 0 0 .5px rgba(0, 0, 0, .3),
+    calc(var(--d) * .12) calc(var(--d) * .2) calc(var(--d) * .25) rgba(18, 22, 31, .26),
+    calc(var(--d) * .5) calc(var(--d) * .85) calc(var(--d) * .9) calc(var(--d) * -.1) rgba(18, 22, 31, .2),
+    calc(var(--d) * 1) calc(var(--d) * 1.7) calc(var(--d) * 2.2) calc(var(--d) * -.3) rgba(18, 22, 31, .16);
+  /* satin moulding: outer top/left edge catches the light, bottom/right edge falls off */
+  --bevel: inset 1px 1px 0 rgba(255, 255, 255, .16), inset -1px -1px 0 rgba(0, 0, 0, .55);
+  /* JS sets the framed outer size; the gap + painting (photo aspect) sit centred, the face takes the rest */
+  position: relative; display: grid; place-items: center; flex: none;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, 0) 38%, rgba(0, 0, 0, .18)),
+    #151516;
+  box-shadow: var(--bevel), var(--shadow-rest);
+  transition: transform .55s var(--ease), box-shadow .55s var(--ease);
+}
+/* the frame's right side: its 4 cm depth seen slightly from the left, in shade */
+.frame::after {
+  content: ""; position: absolute; top: 0; left: 100%;
+  --side: max(2px, calc(var(--d) * .16));
+  width: var(--side); height: 100%;
+  background: linear-gradient(90deg, #222224, #19191b);
+  clip-path: polygon(0 0, 100% calc(var(--side) * .8), 100% calc(100% - var(--side) * .3), 0 100%);
+}
+/* the shadow gap: a dark recess between the face's inner lip and the canvas */
+.frame__gap {
+  display: block;
+  padding: var(--frame-gap, 2px);
+  background: #0b0b0c;
+  /* inner lip of the face: lit on its bottom/right (it faces the top-left light), dark top/left */
+  box-shadow: 1px 1px 0 rgba(255, 255, 255, .08), -1px -1px 0 rgba(0, 0, 0, .5);
+}
+/* the painting itself: exactly its own size, never covered or cropped */
+.canvas {
+  position: relative; display: block;
+  background: #0b0b0c;
+  overflow: hidden;
+}
+/* the painting sits 0.8 cm behind the frame face: the top/left lip throws a soft shadow onto it */
+.canvas::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  box-shadow: inset calc(var(--frame-gap, 2px) * .7) calc(var(--frame-gap, 2px) * .9) calc(var(--frame-gap, 2px) * 1.4) rgba(0, 0, 0, .35);
+}
+.canvas__img, .canvas__relief {
+  position: relative; width: 100%; height: 100%; object-fit: contain;
+}
+/* raking light: a narrow warm beam crossing the surface; relief layer shows the texture it catches */
+.canvas__relief {
+  position: absolute; inset: 0;
+  filter: url(#relief);
+  mix-blend-mode: overlay;
+  opacity: 0;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(105deg, transparent 30%, #000 45%, #000 55%, transparent 70%);
+  mask-image: linear-gradient(105deg, transparent 30%, #000 45%, #000 55%, transparent 70%);
+  -webkit-mask-size: 200% 100%;
+  mask-size: 200% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+.canvas__rake {
+  position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(105deg, transparent 36%, rgba(255, 244, 224, .8) 50%, transparent 64%) no-repeat;
+  background-size: 200% 100%;
+  background-position: 100% 0;
+  mix-blend-mode: soft-light;
+  opacity: 0;
+}
+.work:hover .frame, .work:focus-visible .frame {
+  transform: translate(-1px, -3px);
+  box-shadow: var(--bevel), var(--shadow-lift);
+}
+/* at 200% size, position 100% → 0% carries the beam from the left edge to the right edge
+   over the whole duration; an even ease keeps it on the canvas the entire time */
+.work:hover .canvas__rake, .work:focus-visible .canvas__rake { animation: rake-light 1.8s cubic-bezier(.45, .05, .55, .95) both; }
+.work:hover .canvas__relief, .work:focus-visible .canvas__relief { animation: rake-relief 1.8s cubic-bezier(.45, .05, .55, .95) both; }
+@keyframes rake-light {
+  0% { background-position: 100% 0; opacity: 0; }
+  12%, 82% { opacity: 1; }
+  100% { background-position: 0 0; opacity: 0; }
+}
+@keyframes rake-relief {
+  0% { -webkit-mask-position: 100% 0; mask-position: 100% 0; opacity: 0; }
+  12%, 82% { opacity: .7; }
+  100% { -webkit-mask-position: 0 0; mask-position: 0 0; opacity: 0; }
+}
+
+/* wall labels */
+.label {
+  position: absolute;
+  width: var(--label-w);
+  font-size: 13px; line-height: 1.45;
+  color: var(--ink-soft);
+}
+.wall--beside .label { position: absolute; left: calc(100% + var(--label-gap)); bottom: 0; }
+.wall--below .label { position: static; margin-top: 16px; }
+.label__title { font: 400 17px/1.2 var(--font-display); color: var(--ink); margin-bottom: 5px; }
+.label__title a { color: inherit; text-decoration: none; }
+.label__title a:hover { text-decoration: underline; text-decoration-thickness: 1px; }
+.label__price {
+  display: inline-block; color: var(--ink);
+  margin: 3px 0 4px; padding-bottom: 2px;
+  border-bottom: 1px solid var(--leaf);
+}
+.label__price a { color: inherit; text-decoration: none; }
+.label__price a:hover { color: var(--cobalt); }
+.label__status { display: flex; }
+
+/* ---------- List (checklist) ---------- */
+.checklist-wrap { padding: 0 var(--gutter); }
+.checklist-wrap[hidden] { display: none; }
+.checklist {
+  width: 100%; max-width: 1120px; margin: 0 auto;
+  border-collapse: collapse;
+  font-size: 15px;
+}
+.checklist thead th {
+  text-align: left; font-weight: 500; font-size: 13px; color: var(--ink-soft);
+  padding: 0 20px 12px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.checklist td {
+  padding: 14px 20px 14px 0;
+  border-bottom: 1px solid var(--hairline);
+  vertical-align: middle;
+}
+.checklist__group th {
+  text-align: left; font-weight: 500; font-size: 17px;
+  padding: 44px 0 12px;
+  border-bottom: 1px solid var(--hairline);
+}
+.checklist tbody:first-of-type .checklist__group th { padding-top: 28px; }
+.checklist__row { cursor: pointer; transition: background-color .25s var(--ease); }
+.checklist__row:hover { background: rgba(255, 255, 255, .45); }
+.checklist__thumb { width: 104px; }
+.checklist__size { width: 26%; }
+.checklist__price { width: 20%; }
+.checklist__status { width: 14%; }
+/* Thumbnails framed like the wall at their own scale: --k = px per cm so the framed height is --thumb-h
+   (landing.js sets --h-cm, --gap-cm on the row and --fit-w-cm/--fit-h-cm, the photo's size, on each frame). */
+.checklist__panels {
+  --thumb-h: 64px;
+  --k: calc(var(--thumb-h) / (var(--h-cm, 60) + 4.8));
+  display: flex; align-items: center;
+  gap: calc(var(--k) * var(--gap-cm, 0));
+  height: var(--thumb-h);
+}
+.checklist__frame {
+  /* the frame hugs the photo: photo + 0.6 cm gap (image border) + 1.8 cm face per side */
+  display: grid; place-items: center; flex: none;
+  width: calc(var(--k) * (var(--fit-w-cm) + 4.8));
+  height: calc(var(--k) * (var(--fit-h-cm) + 4.8));
+  background: linear-gradient(135deg, rgba(255, 255, 255, .07), rgba(0, 0, 0, .15)), #151516;
+  box-shadow: inset 1px 1px 0 rgba(255, 255, 255, .12), 1px 1.5px 1.5px rgba(18, 22, 31, .3), 2px 4px 6px -2px rgba(18, 22, 31, .22);
+}
+.checklist__frame img {
+  box-sizing: content-box;
+  width: calc(var(--k) * var(--fit-w-cm));
+  height: calc(var(--k) * var(--fit-h-cm));
+  border: max(.5px, calc(var(--k) * .6)) solid #0b0b0c;
+  background: #0b0b0c;
+  object-fit: contain;
+}
+.checklist__title a { font: 400 19px/1.2 var(--font-display); color: var(--ink); text-decoration: none; }
+.checklist__row:hover .checklist__title a { text-decoration: underline; text-decoration-thickness: 1px; }
+.checklist__year { color: var(--ink-soft); }
+.checklist__size, .checklist__price { white-space: nowrap; }
+.checklist__medium, .checklist__size { color: var(--ink-soft); }
+.checklist__size-alt { display: block; font-size: 13px; opacity: .85; }
+.checklist--no-medium [data-col="medium"] { display: none; }
+
+/* ---------- 4. Rooms teaser ---------- */
+.rooms {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  align-items: center;
+  gap: 48px 6vw;
+  padding: clamp(80px, 13vh, 150px) var(--gutter);
+  background: var(--night);
+  color: #E8E7E2;
+}
+.rooms h2 { color: #F2F1EC; margin-bottom: 18px; }
+.rooms__line { font-size: clamp(17px, 1.35vw, 19px); color: #B4B6BD; max-width: 38ch; }
+.rooms__cta { margin-top: 26px; }
+.rooms__figure { margin: 0; }
+.rooms__view {
+  position: relative; aspect-ratio: 16 / 10; overflow: hidden;
+  background: #121318;
+}
+.rooms__still { width: 100%; height: 100%; object-fit: cover; }
+.rooms__credit { margin-top: 12px; font-size: 12px; line-height: 1.45; color: #8B8E97; }
+.rooms__credit[hidden] { display: none; }
+.rooms__credit a { color: inherit; }
+.rooms__credit a:hover { color: #E8E7E2; }
+/* A small evening room drawn to scale: sideboard ≈ 75 cm tall, painting hung with its centre ≈ 145 cm up,
+   lit by a warm table lamp. 1% of the view's height ≈ 3.4 cm. */
+.rooms__wall {
+  position: absolute; inset: 0 0 21% 0;
+  background:
+    radial-gradient(55% 80% at 67% 60%, rgba(255, 201, 138, .30), rgba(255, 190, 120, .09) 42%, rgba(255, 190, 120, 0) 72%),
+    linear-gradient(#211f24, #1b1a1e);
+}
+.rooms__piece {
+  position: absolute; left: 47%; top: 46.8%;
+  height: calc(var(--h-cm, 90) / 3.4 / .79 * 1%);
+  transform: translate(-50%, -50%);
+  /* the lamp sits below and to the right: shadow falls up and to the left */
+  box-shadow: -1px -1px 2px rgba(0, 0, 0, .5), -10px -6px 20px rgba(0, 0, 0, .45);
+}
+.rooms__piece img { width: 100%; height: 100%; object-fit: cover; filter: brightness(.8) sepia(.12); }
+.rooms__piece::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(80deg, rgba(10, 12, 17, .38), rgba(10, 12, 17, .05) 60%, rgba(255, 200, 140, .10));
+}
+.rooms__floor {
+  position: absolute; inset: 79% 0 0 0;
+  background:
+    radial-gradient(40% 70% at 66% 0, rgba(255, 190, 120, .12), rgba(255, 190, 120, 0) 70%),
+    linear-gradient(#29231e, #120f11);
+  border-top: 1px solid rgba(255, 255, 255, .05);
+}
+.rooms__sideboard {
+  position: absolute; left: 24%; width: 46%; bottom: 20%; height: 22%;
+  background: linear-gradient(90deg, #17140f, #2a231c 70%, #30271e);
+  border-top: 2px solid #3a2f24;
+  box-shadow: 0 6px 10px rgba(0, 0, 0, .45);
+}
+.rooms__sideboard::before {
+  /* two door seams */
+  content: ""; position: absolute; inset: 14% 33.3% 10%;
+  border-left: 1px solid rgba(0, 0, 0, .35); border-right: 1px solid rgba(0, 0, 0, .35);
+}
+.rooms__lamp { position: absolute; left: 62%; width: 9%; bottom: 42%; height: 15%; }
+.rooms__stem { position: absolute; left: 48%; width: 4%; bottom: 0; height: 55%; background: #3b3128; }
+.rooms__shade {
+  position: absolute; left: 0; right: 0; top: 0; height: 48%;
+  background: linear-gradient(#f0c690, #c98f55);
+  clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%);
+}
+
+/* ---------- 5. About ---------- */
+.about {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: 28px 6vw;
+  padding: clamp(96px, 14vh, 160px) var(--gutter) 0;
+}
+.about__body p { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; max-width: 56ch; }
+.about__body p + p { margin-top: 1em; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 720px) {
+  /* narrower wall margins: the widest framed work spans the wall, so a bit more width = larger art */
+  .wall { --wall-pad: 12px; }
+  .intro {
+    grid-template-columns: 1fr; align-items: start;
+    padding: 16px var(--gutter) 32px;
+    gap: 20px;
+  }
+  .intro__signature img { height: min(18vh, 150px); }
+  .intro__line { font-size: 26px; max-width: 16ch; }
+  .intro__cta { margin-top: 16px; }
+  .wall-section { padding-top: 12px; }
+
+  .wall-head { gap: 8px; margin-bottom: 24px; padding-bottom: 12px; }
+  .band__title { margin-bottom: 14px; }
+  .label { font-size: 12px; line-height: 1.4; }
+  .label__title { font-size: 15px; }
+  .wall--below .hang-row + .hang-row { margin-top: 44px; }
+
+  .checklist thead { display: none; }
+  .checklist, .checklist tbody { display: block; }
+  .checklist__group { display: block; }
+  .checklist__group th { display: block; padding-top: 36px; }
+  .checklist__row {
+    display: grid; grid-template-columns: 100px minmax(0, 1fr); column-gap: 16px;
+    padding: 14px 0; border-bottom: 1px solid var(--hairline);
+  }
+  .checklist td { display: block; width: auto; padding: 0; border: 0; }
+  .checklist__thumb { grid-row: 1 / span 5; width: auto; }
+  .checklist__panels { --thumb-h: 72px; }
+  .checklist__title a { font-size: 18px; }
+  .checklist__size, .checklist__medium, .checklist__price, .checklist__status { font-size: 14px; }
+
+  .rooms, .about { grid-template-columns: 1fr; }
+}
+
+/* ---------- Reduced motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .intro__signature img, .intro__text { animation: none; -webkit-mask-image: none; mask-image: none; }
+  /* the swash simply fades in, no sweep or bloom */
+  .intro__name::before { -webkit-mask: none; mask: none; transform: translateY(-50%) rotate(-2deg); filter: none; transition: opacity .3s linear; }
+  .intro__name:hover::before { transition: opacity .3s linear; }
+  .frame, .view-toggle button, .checklist__row { transition: none; }
+  .work:hover .frame, .work:focus-visible .frame { transform: none; }
+  .work:hover .canvas__rake, .work:focus-visible .canvas__rake,
+  .work:hover .canvas__relief, .work:focus-visible .canvas__relief { animation: none; }
+  /* still show the raking light, without movement */
+  .work:hover .canvas__relief, .work:focus-visible .canvas__relief {
+    opacity: .5; -webkit-mask-position: 50% 0; mask-position: 50% 0;
+  }
+}

@@ -1,0 +1,358 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Splat probe — room alignment tool</title>
+<!--
+  Developer tool (not linked from the site). Loads a Gaussian-splat room with Spark and
+  hangs a true-size test painting on its wall so rooms.json values can be checked visually.
+
+  URL parameters
+    ?room=<key>            load the room from assets/splats/rooms.json (v2: walls[], defaultHang)
+    &file=<url>            OR load an arbitrary splat file (raw, identity transform unless &t= is given)
+    &t=<json>              transform override {"position":[..],"quaternion":[..],"scale":1}
+    &cam=x,y,z&target=x,y,z&fov=60   camera override
+    &wall=<id>             start from that wall's `camera` pose instead of `spawn`
+    &test=1                hang a translucent red test rectangle at each wall's maxWidthM × maxHeightM
+    &work=<id>             hang only this work (data/works.json) on walls[0]; default = the room's defaultHang
+    &dark=1                lights-off relighting preview using the room's lamps
+    &helpers=1             show floor grid, axes, bounds box, wall normals, lamp spheres
+    &poster=1              clean frame: nothing hung, no helpers, no HUD
+
+  window.probe (for headless scripting): load(), setCamera(), hang(), raycast(), ready(), etc.
+-->
+<style>
+  html, body { margin: 0; height: 100%; background: #0A0C11; overflow: hidden; }
+  canvas { display: block; width: 100%; height: 100%; }
+  #hud { position: fixed; left: 8px; bottom: 8px; color: #cfd3da; font: 12px/1.4 ui-monospace, Menlo, monospace;
+         background: rgba(0,0,0,.55); padding: 6px 8px; pointer-events: none; white-space: pre; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+    "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.js"
+  }
+}
+</script>
+</head>
+<body>
+<div id="hud">loading…</div>
+<script type="module">
+import * as THREE from "three";
+import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+import {
+  SparkRenderer, SplatMesh, SplatEdit, SplatEditSdf, SplatEditSdfType, SplatEditRgbaBlendMode,
+} from "@sparkjsdev/spark";
+
+const params = new URLSearchParams(location.search);
+const hud = document.getElementById("hud");
+const root = new URL("../", location.href); // project root
+
+// ---------- renderer / scene ----------
+const renderer = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true });
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0a0c11);
+const camera = new THREE.PerspectiveCamera(60, innerWidth / innerHeight, 0.02, 200);
+const spark = new SparkRenderer({ renderer });
+scene.add(spark);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = false;
+
+addEventListener("resize", () => {
+  camera.aspect = innerWidth / innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(innerWidth, innerHeight);
+});
+
+// Lights for the painting mesh (splats are unlit; the painting gets a soft key light so it
+// reads like it is lit by the room).
+const hemi = new THREE.HemisphereLight(0xffffff, 0x8a8070, 1.6);
+scene.add(hemi);
+const key = new THREE.DirectionalLight(0xffffff, 1.2);
+scene.add(key, key.target);
+
+const helpers = new THREE.Group();
+helpers.visible = params.get("helpers") === "1";
+scene.add(helpers);
+
+let splats = null;
+let painting = null;
+let room = null;
+let edits = [];
+
+// ---------- helpers ----------
+const v3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
+function parseVec(s) { return s ? s.split(",").map(Number) : null; }
+
+async function load(url, transform = {}) {
+  if (splats) { scene.remove(splats); splats.dispose?.(); }
+  const t0 = performance.now();
+  splats = new SplatMesh({ url: new URL(url, root).href });
+  const p = transform.position ?? [0, 0, 0];
+  const q = transform.quaternion ?? [0, 0, 0, 1];
+  splats.position.set(p[0], p[1], p[2]);
+  splats.quaternion.set(q[0], q[1], q[2], q[3]);
+  splats.scale.setScalar(transform.scale ?? 1);
+  scene.add(splats);
+  await splats.initialized;
+  const ms = Math.round(performance.now() - t0);
+  return { numSplats: splats.numSplats, ms };
+}
+
+function setCamera(pos, target, fov = 60) {
+  camera.position.copy(v3(pos));
+  controls.target.copy(v3(target));
+  camera.fov = fov;
+  camera.updateProjectionMatrix();
+  camera.lookAt(controls.target);
+  controls.update();
+}
+
+const texLoader = new THREE.TextureLoader();
+const hung = [];
+function clearHung() { for (const g of hung) scene.remove(g); hung.length = 0; painting = null; }
+// Hang a canvas (or, with imgUrl === null, a translucent red test rectangle) flush on a wall.
+async function hang(center, normal, wCm = 60, hCm = 87.5, imgUrl) {
+  const n = v3(normal).normalize();
+  const c = v3(center).addScaledVector(n, 0.03);
+  const w = wCm / 100, h = hCm / 100, depth = 0.025;
+  const group = new THREE.Group();
+  if (imgUrl === null) {
+    const rect = new THREE.Mesh(new THREE.PlaneGeometry(w, h),
+      new THREE.MeshBasicMaterial({ color: 0xff2244, transparent: true, opacity: 0.45, depthWrite: false }));
+    const edge = new THREE.LineSegments(new THREE.EdgesGeometry(rect.geometry), new THREE.LineBasicMaterial({ color: 0xff2244 }));
+    group.add(rect, edge);
+    group.position.copy(c);
+    group.lookAt(c.clone().add(n));
+    scene.add(group);
+    hung.push(group);
+    return { centre: c.toArray(), w, h };
+  }
+  const tex = await texLoader.loadAsync(new URL(imgUrl ?? "assets/paintings/Large/1 Birds.jpg", root).href);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 8;
+  const side = new THREE.MeshStandardMaterial({ color: 0xe9e6df, roughness: 0.9 });
+  const front = new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85 });
+  // BoxGeometry material order: +x, -x, +y, -y, +z (front), -z
+  const canvasBox = new THREE.Mesh(new THREE.BoxGeometry(w, h, depth), [side, side, side, side, front, side]);
+  canvasBox.position.z = depth / 2 - 0.03 + 0.005;
+  group.add(canvasBox);
+  // black floater frame (local://frame-spec.md): +2.4 cm per side, 4 cm deep, canvas face 0.8 cm behind
+  const frameMat = new THREE.MeshStandardMaterial({ color: 0x151516, roughness: 0.55 });
+  const F = 0.024, fd = 0.04, z0 = -0.03 + fd / 2;
+  for (const [fw, fh, fx, fy] of [[w + 2 * F, 0.018, 0, h / 2 + F - 0.009], [w + 2 * F, 0.018, 0, -h / 2 - F + 0.009],
+    [0.018, h + 2 * F, -w / 2 - F + 0.009, 0], [0.018, h + 2 * F, w / 2 + F - 0.009, 0]]) {
+    const bar = new THREE.Mesh(new THREE.BoxGeometry(fw, fh, fd), frameMat);
+    bar.position.set(fx, fy, z0);
+    group.add(bar);
+  }
+  const gap = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.012, h + 0.012), new THREE.MeshBasicMaterial({ color: 0x0b0b0c }));
+  gap.position.z = -0.029;
+  group.add(gap);
+  canvasBox.position.z = -0.03 + fd - 0.008 - depth / 2;
+  // soft contact shadow on the wall
+  const shadow = new THREE.Mesh(
+    new THREE.PlaneGeometry(w + 2 * F + 0.06, h + 2 * F + 0.06),
+    new THREE.MeshBasicMaterial({ color: 0x000000, transparent: true, opacity: 0.22, depthWrite: false }),
+  );
+  shadow.position.set(0.012, -0.018, -0.0295);
+  group.add(shadow);
+  group.position.copy(c);
+  group.lookAt(c.clone().add(n));
+  scene.add(group);
+  hung.push(group);
+  painting = group;
+  // key light from the camera side, slightly above
+  key.position.copy(c).addScaledVector(n, 2).add(new THREE.Vector3(0, 1.2, 0));
+  key.target.position.copy(c);
+  return { centre: c.toArray(), w, h };
+}
+
+const raycaster = new THREE.Raycaster();
+raycaster.near = 0.25; // ignore huge low-opacity splats engulfing the camera
+function raycast(ndcX = 0, ndcY = 0) {
+  raycaster.setFromCamera(new THREE.Vector2(ndcX, ndcY), camera);
+  raycaster.near = 0.25;
+  splats.minRaycastOpacity = window.rayOpacity ?? 0.1; // low threshold: bright blank walls are made of faint splats
+  const hits = raycaster.intersectObject(splats, false);
+  return hits.length ? { point: hits[0].point.toArray(), distance: hits[0].distance } : null;
+}
+
+// Fit a plane to raycast hits in a small screen-space patch around (ndcX, ndcY).
+function wallAt(ndcX = 0, ndcY = 0, r = 0.06, n = 5) {
+  const pts = [];
+  for (let i = 0; i < n; i++) for (let j = 0; j < n; j++) {
+    const h = raycast(ndcX + (i / (n - 1) - 0.5) * 2 * r, ndcY + (j / (n - 1) - 0.5) * 2 * r);
+    if (h) pts.push(v3(h.point));
+  }
+  if (pts.length < 6) return null;
+  const c = pts.reduce((a, p) => a.add(p), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+  // covariance → smallest eigenvector by power iteration on (trace*I - C)
+  const C = [[0,0,0],[0,0,0],[0,0,0]];
+  for (const p of pts) { const d = p.clone().sub(c).toArray(); for (let a = 0; a < 3; a++) for (let b = 0; b < 3; b++) C[a][b] += d[a]*d[b]; }
+  const tr = C[0][0] + C[1][1] + C[2][2];
+  let x = new THREE.Vector3(1, 0.3, 0.2);
+  for (let k = 0; k < 60; k++) {
+    const a = x.toArray();
+    x = new THREE.Vector3(...[0,1,2].map(r => tr*a[r] - (C[r][0]*a[0] + C[r][1]*a[1] + C[r][2]*a[2]))).normalize();
+  }
+  const toCam = camera.position.clone().sub(c);
+  if (x.dot(toCam) < 0) x.negate();
+  const resid = Math.sqrt(pts.reduce((s, p) => s + Math.pow(p.clone().sub(c).dot(x), 2), 0) / pts.length);
+  return { center: c.toArray(), normal: x.toArray(), rms: resid, n: pts.length };
+}
+
+function marker(p, color = 0xff3355, r = 0.04) {
+  const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8), new THREE.MeshBasicMaterial({ color }));
+  m.position.copy(v3(p));
+  helpers.add(m);
+  return m;
+}
+
+function showHelpers(cfg) {
+  helpers.clear();
+  const grid = new THREE.GridHelper(10, 20, 0x66ccff, 0x335566);
+  grid.position.y = 0.002;
+  helpers.add(grid, new THREE.AxesHelper(1));
+  if (cfg?.bounds) {
+    const box = new THREE.Box3(v3(cfg.bounds.min), v3(cfg.bounds.max));
+    helpers.add(new THREE.Box3Helper(box, 0xffcc00));
+  }
+  for (const w of cfg?.walls ?? []) helpers.add(new THREE.ArrowHelper(v3(w.normal).normalize(), v3(w.center), 0.6, 0x00ff88));
+  for (const l of cfg?.lighting?.lamps ?? []) marker(l.position, new THREE.Color(l.color).getHex(), 0.06);
+}
+
+// Relighting recipe (lights-off + warm lamp pools), same as recommended to RoomEngine.
+function relight(cfg, { dark = true, ambient = 0.28 } = {}) {
+  for (const e of edits) scene.remove(e);
+  edits = [];
+  if (!dark) return;
+  // 1) darken everything: MULTIPLY with an ALL sdf whose colour is the ambient level
+  const night = new SplatEdit({ rgbaBlendMode: SplatEditRgbaBlendMode.MULTIPLY });
+  night.add(new SplatEditSdf({ type: SplatEditSdfType.ALL, color: new THREE.Color(ambient, ambient * 0.95, ambient * 1.1), opacity: 1 }));
+  // 2) warm pools: ADD_RGBA spheres with opacity 0 (adds colour without making splats more opaque)
+  const pools = new SplatEdit({ rgbaBlendMode: SplatEditRgbaBlendMode.ADD_RGBA, sdfSmooth: 0.3, softEdge: 1.2 });
+  for (const l of cfg?.lighting?.lamps ?? []) {
+    const s = new SplatEditSdf({ type: SplatEditSdfType.SPHERE, radius: l.radius * 0.35, color: new THREE.Color(l.color).multiplyScalar(0.55), opacity: 0 });
+    s.position.copy(v3(l.position));
+    pools.add(s);
+  }
+  scene.add(night, pools);
+  edits.push(night, pools);
+  hemi.intensity = 0.5; key.intensity = 0.35;
+}
+
+async function frames(n = 30) { for (let i = 0; i < n; i++) await new Promise(r => requestAnimationFrame(r)); }
+async function ready() { await frames(20); await spark.update?.({ scene, camera }); await frames(30); }
+
+function bbox() { const b = splats.getBoundingBox(); return { min: b.min.toArray(), max: b.max.toArray() }; }
+
+renderer.setAnimationLoop(() => {
+  controls.update();
+  renderer.render(scene, camera);
+  const p = camera.position, t = controls.target;
+  hud.textContent = room ? `${room.key} · ` : "";
+  hud.textContent += `cam ${p.x.toFixed(2)},${p.y.toFixed(2)},${p.z.toFixed(2)} → ${t.x.toFixed(2)},${t.y.toFixed(2)},${t.z.toFixed(2)}`;
+});
+
+// ---------- boot from URL ----------
+const errors = [];
+addEventListener("error", (e) => errors.push(String(e.message)));
+addEventListener("unhandledrejection", (e) => errors.push(String(e.reason)));
+
+let works = null;
+async function loadWorks() {
+  works ??= (await (await fetch(new URL("data/works.json", root), { cache: "no-store" })).json()).works;
+  return works;
+}
+// Framed size: works.json `framedCm` (frames hug each photo), else photo + 4.8 cm per axis.
+const panelCm = (p) => p.imageCm ?? [p.widthCm, p.heightCm];
+function framedCm(work) {
+  if (work.framedCm) return { w: work.framedCm[0], h: work.framedCm[1] };
+  const FR = 4.8, gap = work.gapCm ?? 0;
+  const w = work.panels.reduce((s, p) => s + panelCm(p)[0] + FR, 0) + gap * (work.panels.length - 1);
+  return { w, h: Math.max(...work.panels.map((p) => panelCm(p)[1])) + FR };
+}
+// Same rule as js/room/hang.js hangCentreY: keep the frame inside minBottomM…maxTopM.
+function hangCentreY(wall, h) {
+  const lo = wall.minBottomM, hi = wall.maxTopM;
+  if (lo != null && hi != null && h > hi - lo) return (lo + hi) / 2;
+  let y = wall.center[1];
+  if (lo != null) y = Math.max(y, lo + h / 2);
+  if (hi != null) y = Math.min(y, hi - h / 2);
+  return y;
+}
+// Hang a work (all its panels, true size, framed) centred on a wall.
+async function hangWork(wall, workId) {
+  const work = (await loadWorks()).find((w) => w.id === workId);
+  if (!work) throw new Error(`work ${workId} not in works.json`);
+  const n = v3(wall.normal).normalize();
+  const right = new THREE.Vector3(0, 1, 0).cross(n).normalize();
+  const f = framedCm(work);
+  const centre = v3(wall.center);
+  centre.y = hangCentreY(wall, f.h / 100);
+  const frameW = (p) => panelCm(p)[0] + 4.8;
+  const total = work.panels.reduce((s, p) => s + frameW(p), 0) + (work.gapCm ?? 0) * (work.panels.length - 1);
+  let x = -total / 2;
+  for (const p of work.panels) {
+    const c = centre.clone().addScaledVector(right, (x + frameW(p) / 2) / 100);
+    await hang(c.toArray(), wall.normal, panelCm(p)[0], panelCm(p)[1], p.image.wall);
+    x += frameW(p) + (work.gapCm ?? 0);
+  }
+  return { work: workId, wall: wall.id, framed: [+f.w.toFixed(1), +f.h.toFixed(1)], fits: f.w / 100 <= wall.maxWidthM + 1e-3 && f.h / 100 <= wall.maxHeightM + 1e-3 };
+}
+
+async function boot() {
+  let cfg = null;
+  const key = params.get("room");
+  if (key) {
+    const data = await (await fetch(new URL("assets/splats/rooms.json", root), { cache: "no-store" })).json();
+    cfg = data.rooms.find((r) => r.key === key);
+    if (!cfg) throw new Error(`room ${key} not in rooms.json`);
+    room = cfg;
+  }
+  const file = params.get("file") ?? cfg?.file;
+  if (!file) { hud.textContent = "pass ?room=<key> or ?file=<url>"; return { idle: true }; }
+  const t = params.get("t") ? JSON.parse(params.get("t")) : (cfg?.transform ?? {});
+  const info = await load(file, t);
+  const startWall = cfg?.walls?.find((w) => w.id === params.get("wall"));
+  const pose = startWall?.camera ?? cfg?.spawn;
+  const cam = parseVec(params.get("cam")) ?? pose?.position ?? [0, 1.6, 2];
+  const target = parseVec(params.get("target")) ?? pose?.target ?? [0, 1.5, 0];
+  setCamera(cam, target, Number(params.get("fov") ?? 60));
+  const poster = params.get("poster") === "1"; // clean frame: no painting, no helpers, no HUD
+  if (poster) hud.hidden = true;
+  const fits = [];
+  if (cfg?.walls && !poster) {
+    if (params.get("test") === "1") {
+      for (const w of cfg.walls) await hang(w.center, w.normal, w.maxWidthM * 100, w.maxHeightM * 100, null);
+    } else if (params.get("work")) {
+      fits.push(await hangWork(cfg.walls[0], params.get("work")));
+    } else {
+      for (const h of cfg.defaultHang ?? []) fits.push(await hangWork(cfg.walls.find((w) => w.id === h.wall), h.work));
+    }
+  }
+  showHelpers(cfg);
+  if (params.get("dark") === "1") relight(cfg, { dark: true });
+  await ready();
+  return { ...info, fits };
+}
+
+window.probe = {
+  THREE, scene, camera, renderer, spark, controls, errors,
+  load, setCamera, hang, hangWork, clearHung, raycast, wallAt, marker, showHelpers, relight, ready, bbox,
+  get splats() { return splats; }, get painting() { return painting; },
+  booted: boot().catch((e) => { errors.push(String(e?.stack ?? e)); hud.textContent = "error: " + e; throw e; }),
+};
+</script>
+</body>
+</html>

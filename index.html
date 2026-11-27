@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kirtana — paintings</title>
+    <meta name="description" content="Paintings by Kirtana in watercolour, acrylic and gold leaf, shown at true relative size, with prices and availability." />
+    <meta name="theme-color" content="#EEEDE8" />
+    <link rel="icon" href="assets/brand/signature.png" type="image/png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="css/base.css" />
+    <link rel="stylesheet" href="css/landing.css" />
+    <link rel="stylesheet" href="css/newsletter.css" />
+    <link rel="modulepreload" href="js/landing.js" />
+    <link rel="stylesheet" href="css/paint-cursor.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#wall">Skip to the paintings</a>
+
+    <header class="site-header">
+      <a class="site-header__mark" href="index.html" aria-label="Kirtana, home">
+        <img src="assets/brand/signature.png" alt="Kirtana" width="1200" height="1124" />
+      </a>
+      <nav class="site-nav" aria-label="Main">
+        <a href="index.html#wall">Wall</a>
+        <a href="index.html#rooms">Rooms</a>
+        <a href="index.html#about">Meet the artist</a>
+        <a href="contact.html">Contact</a>
+      </nav>
+      <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false">
+        Sound <span class="sound-toggle__state">off</span>
+      </button>
+    </header>
+
+    <main>
+      <section class="intro" id="top" aria-labelledby="intro-title">
+        <h1 class="intro__signature" id="intro-title">
+          <img src="assets/brand/signature.png" alt="Kirtana" width="1200" height="1124" fetchpriority="high" />
+        </h1>
+        <div class="intro__text">
+          <p class="intro__line" data-site="intro">Welcome to <span class="intro__name">Kirtana</span>'s art corner</p>
+          <a class="pill intro__cta" href="#wall" aria-label="See the wall">
+            <span class="pill__reveal" aria-hidden="true"><span class="pill__label">See the wall</span></span>
+            <svg class="pill__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M12 4.5v15M5.5 13l6.5 6.5 6.5-6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section class="wall-section" id="wall" aria-labelledby="wall-title">
+        <div class="wall-head">
+          <h2 id="wall-title">The wall</h2>
+          <div class="view-toggle" role="group" aria-label="View as">
+            <button type="button" data-view="wall" aria-pressed="true">Wall</button>
+            <button type="button" data-view="list" aria-pressed="false">List</button>
+          </div>
+        </div>
+
+        <div class="wall" id="wall-hang">
+          <noscript><p class="wall__fallback">The wall needs JavaScript to hang the paintings at true scale.</p></noscript>
+        </div>
+
+        <div class="checklist-wrap" id="checklist" hidden>
+          <table class="checklist">
+            <caption class="visually-hidden">All paintings with size, price and availability</caption>
+            <thead>
+              <tr>
+                <th scope="col"><span class="visually-hidden">Image</span></th>
+                <th scope="col">Title</th>
+                <th scope="col">Size</th>
+                <th scope="col" data-col="medium">Medium</th>
+                <th scope="col">Price</th>
+                <th scope="col">Status</th>
+              </tr>
+            </thead>
+          </table>
+        </div>
+      </section>
+
+      <section class="rooms" id="rooms" aria-labelledby="rooms-title">
+        <div class="rooms__text">
+          <h2 id="rooms-title">Rooms</h2>
+          <p class="rooms__line">
+            Every painting can also be seen hanging in real rooms, captured in 3D,
+            at its true size. <span data-room-names></span>
+          </p>
+          <a class="pill pill--dark rooms__cta" data-rooms-link href="work.html" aria-label="Step inside">
+            <span class="pill__reveal" aria-hidden="true"><span class="pill__label">Step inside</span></span>
+            <svg class="pill__icon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false">
+              <path d="M4.5 12h15M13 5.5l6.5 6.5-6.5 6.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+        <figure class="rooms__figure">
+          <div class="rooms__view" aria-hidden="true">
+            <div class="rooms__wall">
+              <div class="rooms__piece"><img data-rooms-img alt="" loading="lazy" decoding="async" /></div>
+            </div>
+            <div class="rooms__floor"></div>
+            <div class="rooms__sideboard"></div>
+            <div class="rooms__lamp"><span class="rooms__shade"></span><span class="rooms__stem"></span></div>
+          </div>
+          <figcaption class="rooms__credit" hidden></figcaption>
+        </figure>
+      </section>
+
+      <section class="about" id="about" aria-labelledby="about-title">
+        <h2 id="about-title">Meet the artist</h2>
+        <div class="about__body" data-site="about"></div>
+      </section>
+
+      <section class="newsletter" id="newsletter" aria-labelledby="newsletter-title" data-newsletter-section></section>
+    </main>
+
+    <footer class="site-footer">
+      <span>© <span class="num" data-year>2026</span> Kirtana</span>
+      <div class="site-footer__socials" data-socials hidden></div>
+      <a href="#top">Back to top</a>
+    </footer>
+
+    <!-- Relief filter used by the raking-light hover (greyscale emboss, light from top-left). -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+      <filter id="relief" color-interpolation-filters="sRGB">
+        <feColorMatrix type="saturate" values="0" />
+        <feConvolveMatrix order="3" kernelMatrix="-2 -1 0  -1 0 1  0 1 2" divisor="1" bias="0.5" preserveAlpha="true" />
+      </filter>
+    </svg>
+
+    <script type="module" src="js/landing.js"></script>
+    <script type="module" src="js/newsletter.js"></script>
+    <script type="module" src="js/paint-cursor.js"></script>
+  </body>
+</html>

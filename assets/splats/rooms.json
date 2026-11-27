@@ -1,0 +1,803 @@
+{
+  "version": 2,
+  "notes": "Gaussian-splat rooms for 'Step inside'. All vectors are in metres, y-up, floor at y=0. Transforms are baked into the .spz files (identity transform below), so load each file with new SplatMesh({ url }) and no rotation. walls[0] is the hero wall (visible from spawn); maxWidthM/maxHeightM are free space for the FRAMED work (works.json framedCm: each frame hugs its photo with even 2.4 cm borders). Optional per wall: minBottomM / maxTopM (world heights) bound where a frame may sit — a work hangs centred at center[1] and is moved up or down only as far as needed to keep its bottom edge ≥ minBottomM (0.25 m above floor or furniture) and its top edge ≤ maxTopM (0.15 m below the ceiling or soffit), so big works may hang low and small ones stay at eye level; maxHeightM = maxTopM − minBottomM. Optional minFramedM [w, h]: only framed works at least this large hang there (used where a captured picture must be covered). Wall rule: each room should have a wall taking Birds framed (1.27 × 1.83 m) and another taking a 32 × 48 in work framed (at most 0.86 × 1.27 m); where a capture has no such wall, the room's fitNote says so. A work that fits no wall of a room is never hung there: the room keeps its own arrangement and the label names the rooms where it fits. Licences: every scene is CC BY 4.0, so show its credit line wherever the room is shown. Research + recipes: see the SplatScout report (splat-research.md). Optional per room: `sky` {zenith, horizon} (CSS colours) draws a gradient dome behind open-air scenes; `hideBoxes` [{center, halfSize, quaternion?}] hides captured splats inside those boxes (world metres). Wall centres sit on the captured surface (measured with the same ray model the runtime uses); the runtime re-measures each frame's footprint, fits the wall's plane there and puts the frame back 3 mm in front of it, tilted to match.",
+  "rooms": [
+    {
+      "key": "living",
+      "name": "Reading room",
+      "file": "assets/splats/living/scene.spz",
+      "poster": "assets/splats/living/poster.jpg",
+      "teaser": "assets/splats/living/teaser.jpg",
+      "teaserWorkId": "large-6",
+      "splats": 904948,
+      "credit": {
+        "title": "Reading Room (No Lidar, Only Photos)",
+        "author": "ethan3111",
+        "authorUrl": "https://superspl.at/user/ethan3111",
+        "url": "https://superspl.at/scene/9d370db9",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Rescaled to metres (×0.45), re-oriented, floor moved to y=0, simplified from 5.72M to 0.9M splats, a poorly reconstructed doorway beside the panel wall closed with a copy of the adjacent plaster wall, converted to SPZ."
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "fitNote": "Both front walls take Birds and the 32 × 48 in works.",
+      "walls": [
+        {
+          "id": "panel",
+          "label": "Lit panel wall",
+          "center": [
+            -1.1,
+            1.55,
+            -2.94
+          ],
+          "normal": [
+            0.017,
+            0,
+            0.9999
+          ],
+          "maxWidthM": 1.5,
+          "maxHeightM": 2.5,
+          "minBottomM": 0.25,
+          "maxTopM": 2.75,
+          "camera": {
+            "position": [
+              -1.06,
+              1.6,
+              -0.34
+            ],
+            "target": [
+              -1.1,
+              1.55,
+              -2.94
+            ]
+          },
+          "note": "Pale panelled wall washed by warm LED strips at ceiling and floor; ceiling 2.94 m. Ray-probed free flat area x −1.85…−0.35 (1.5 m), y 0.2…2.8 m; left of it a column stands proud of the wall."
+        },
+        {
+          "id": "garden",
+          "label": "By the garden window",
+          "center": [
+            1.3,
+            1.55,
+            -2.949
+          ],
+          "normal": [
+            0.027,
+            0,
+            0.9996
+          ],
+          "maxWidthM": 2,
+          "maxHeightM": 2.5,
+          "minBottomM": 0.25,
+          "maxTopM": 2.75,
+          "camera": {
+            "position": [
+              1.37,
+              1.6,
+              -0.35
+            ],
+            "target": [
+              1.3,
+              1.55,
+              -2.949
+            ]
+          },
+          "note": "Plain white plaster between the panel wall and the garden window recess (the left part is the patched doorway); light switch low on the left. Ray-probed flat from x 0.1 to 2.5 m and floor to ceiling."
+        },
+        {
+          "id": "photos",
+          "label": "Beside the photo wall",
+          "center": [
+            -0.14,
+            1.6,
+            2.92
+          ],
+          "normal": [
+            0,
+            0,
+            -1
+          ],
+          "maxWidthM": 0.55,
+          "maxHeightM": 0.7,
+          "camera": {
+            "position": [
+              0.06,
+              1.6,
+              0.9
+            ],
+            "target": [
+              -0.14,
+              1.55,
+              2.91
+            ]
+          },
+          "note": "Narrow strip between the black-and-white photo grid and the corner; small works only."
+        }
+      ],
+      "defaultHang": [
+        {
+          "wall": "panel",
+          "work": "large-6"
+        },
+        {
+          "wall": "garden",
+          "work": "large-4"
+        },
+        {
+          "wall": "photos",
+          "work": "small-2"
+        }
+      ],
+      "spawn": {
+        "position": [
+          0.4,
+          1.6,
+          1.1
+        ],
+        "target": [
+          0.1,
+          1.5,
+          -2.95
+        ]
+      },
+      "bounds": {
+        "min": [
+          -2.3,
+          0,
+          -2.6
+        ],
+        "max": [
+          2.4,
+          2.8,
+          2.5
+        ]
+      },
+      "lighting": {
+        "lamps": [
+          {
+            "position": [
+              -1.5,
+              2.8,
+              -2.8
+            ],
+            "color": "#ffd29a",
+            "radius": 2.4
+          },
+          {
+            "position": [
+              -1.5,
+              0.1,
+              -2.8
+            ],
+            "color": "#ffd29a",
+            "radius": 1.8
+          },
+          {
+            "position": [
+              0.8,
+              2.8,
+              2.6
+            ],
+            "color": "#ffc98a",
+            "radius": 2.4
+          }
+        ]
+      },
+      "hideBoxes": [
+        {
+          "center": [
+            -0.95,
+            1.86,
+            -0.3
+          ],
+          "halfSize": [
+            0.1,
+            0.07,
+            0.75
+          ],
+          "note": "Linear pendant lamp over the table: captured without its cables, so it read as a floating bar."
+        }
+      ]
+    },
+    {
+      "key": "bedroom",
+      "name": "Attic bedroom",
+      "file": "assets/splats/bedroom/scene.spz",
+      "poster": "assets/splats/bedroom/poster.jpg",
+      "teaser": "assets/splats/bedroom/teaser.jpg",
+      "teaserWorkId": "large-6",
+      "splats": 900000,
+      "credit": {
+        "title": "Modlinek Villa 02-room-green-default_2026-02-11-120056",
+        "author": "andriishramko",
+        "authorUrl": "https://superspl.at/user/andriishramko",
+        "url": "https://superspl.at/scene/583ccae1",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Cropped to the room, floor moved to y=0 (captured metric with an XGRIDS PortalCam, scale and orientation unchanged), removed existing artworks (two framed prints deleted and their wall spots repainted with the surrounding wall colour), removed the ceiling-mounted TV and its arm (ceiling mount spot repainted), simplified from 2.58M to 0.9M splats, converted to SPZ."
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "fitNote": "The big white wall takes Birds and the 32 × 48 in works; Birds hangs low over the side of the bed (bottom edge ≈0.95 m). The wall above the coffee counter also takes the 32 × 48 in works; above the bed takes works up to 0.9 m tall.",
+      "walls": [
+        {
+          "id": "white-wall",
+          "label": "Big white wall",
+          "center": [
+            3.375,
+            1.75,
+            -2.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "maxWidthM": 1.55,
+          "maxHeightM": 1.95,
+          "minBottomM": 0.95,
+          "maxTopM": 2.9,
+          "camera": {
+            "position": [
+              2.0,
+              1.6,
+              -0.35
+            ],
+            "target": [
+              3.375,
+              1.75,
+              -2.265
+            ]
+          },
+          "note": "Plain plaster beside the bed, from x 2.6 to the bedside lamp (x 4.15); the bed's side (top ≈0.72 m) stands in front, ceiling beam at ≈3.05 m. A framed print here was removed."
+        },
+        {
+          "id": "above-bed",
+          "label": "Above the bed",
+          "center": [
+            4.665,
+            2.17,
+            -1.6
+          ],
+          "normal": [
+            -1,
+            0,
+            0
+          ],
+          "maxWidthM": 1.1,
+          "maxHeightM": 0.9,
+          "minBottomM": 1.72,
+          "maxTopM": 2.65,
+          "camera": {
+            "position": [
+              2.3,
+              1.6,
+              -0.95
+            ],
+            "target": [
+              4.665,
+              2.1,
+              -1.6
+            ]
+          },
+          "note": "Gable wall above the green velvet headboard (top ≈1.47 m), left of the roof slope, between the corner and the slope. A framed print here was removed."
+        },
+        {
+          "id": "counter",
+          "label": "Above the coffee counter",
+          "center": [
+            1.8,
+            1.75,
+            -2.265
+          ],
+          "normal": [
+            0,
+            0,
+            1
+          ],
+          "maxWidthM": 1.2,
+          "maxHeightM": 1.4,
+          "minBottomM": 1.15,
+          "maxTopM": 2.7,
+          "camera": {
+            "position": [
+              1.8,
+              1.6,
+              -0.2
+            ],
+            "target": [
+              1.8,
+              1.7,
+              -2.265
+            ]
+          },
+          "note": "Same wall, above the oak coffee counter (top ≈0.9 m), right of the shutter wardrobe, up to the ceiling beams (≈2.85 m). The ceiling TV that hung here was removed."
+        }
+      ],
+      "defaultHang": [
+        {
+          "wall": "white-wall",
+          "work": "large-6"
+        },
+        {
+          "wall": "above-bed",
+          "work": "medium-5"
+        },
+        {
+          "wall": "counter",
+          "work": "medium-3"
+        }
+      ],
+      "spawn": {
+        "position": [
+          0.6,
+          1.6,
+          -0.2
+        ],
+        "target": [
+          3.3,
+          1.5,
+          -2.27
+        ]
+      },
+      "bounds": {
+        "min": [
+          -1.5,
+          0,
+          -2.0
+        ],
+        "max": [
+          4.2,
+          2.6,
+          0.2
+        ]
+      },
+      "lighting": {
+        "lamps": [
+          {
+            "position": [
+              4.4,
+              1.26,
+              -1.9
+            ],
+            "color": "#ffc98a",
+            "radius": 1.6
+          },
+          {
+            "position": [
+              4.27,
+              1.29,
+              0.17
+            ],
+            "color": "#ffc98a",
+            "radius": 1.6
+          },
+          {
+            "position": [
+              1.05,
+              2.41,
+              -1.33
+            ],
+            "color": "#ffe0b0",
+            "radius": 2.2
+          },
+          {
+            "position": [
+              -0.35,
+              2.38,
+              -1.42
+            ],
+            "color": "#ffe0b0",
+            "radius": 2.0
+          }
+        ]
+      }
+    },
+    {
+      "key": "gallery",
+      "name": "Gallery",
+      "file": "assets/splats/gallery/scene.spz",
+      "poster": "assets/splats/gallery/poster.jpg",
+      "teaser": "assets/splats/gallery/teaser.jpg",
+      "teaserWorkId": "large-1",
+      "splats": 767873,
+      "credit": {
+        "title": "zhouqian_gallery_small",
+        "author": "moigus193m",
+        "authorUrl": "https://superspl.at/user/moigus193m",
+        "url": "https://superspl.at/scene/abbb0a8c",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Cropped, re-oriented, converted to SPZ (all 3 spherical-harmonic bands kept: the glossy floor needs them)."
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "fitNote": "The white walls stop at ≈2.55 m (the wooden ceiling above is higher) and every long wall already carries a photograph, so the widest free face is the partition beside the door: 1.25 m, which Birds (1.27 m framed) overhangs by under 1 cm a side. The 32 × 48 in works fit the spot-lit partition.",
+      "walls": [
+        {
+          "id": "feature",
+          "label": "Partition by the door",
+          "center": [
+            -3.279,
+            1.45,
+            1.181
+          ],
+          "normal": [
+            0.932,
+            0,
+            -0.362
+          ],
+          "maxWidthM": 1.27,
+          "maxHeightM": 2.1,
+          "minBottomM": 0.3,
+          "maxTopM": 2.4,
+          "minFramedM": [
+            0.86,
+            1.0
+          ],
+          "camera": {
+            "position": [
+              -0.67,
+              1.6,
+              0.17
+            ],
+            "target": [
+              -3.279,
+              1.45,
+              1.181
+            ]
+          },
+          "note": "Whole face of the white partition beside the dark door, 1.25 m wide, floor to ≈2.55 m. A framed photograph (≈0.86 × 0.9 m) hangs mid-height, so only works that cover it hang here (minFramedM): Birds and the 32 × 48 in works whose framed width is 0.86 m."
+        },
+        {
+          "id": "partition",
+          "label": "Spot-lit partition",
+          "center": [
+            -0.106,
+            1.6,
+            3.615
+          ],
+          "normal": [
+            0.6,
+            0,
+            -0.8
+          ],
+          "maxWidthM": 0.95,
+          "maxHeightM": 2.1,
+          "minBottomM": 0.3,
+          "maxTopM": 2.4,
+          "camera": {
+            "position": [
+              1.15,
+              1.6,
+              2.04
+            ],
+            "target": [
+              -0.1,
+              1.55,
+              3.61
+            ]
+          },
+          "note": "Spot-lit end face of a white partition (≈1.0 m wide, top ≈2.55 m); an exhibition text panel sits low on it."
+        },
+        {
+          "id": "panorama",
+          "label": "Beside the panorama",
+          "center": [
+            3.772,
+            1.72,
+            -0.526
+          ],
+          "normal": [
+            -0.8,
+            0,
+            -0.6
+          ],
+          "maxWidthM": 0.8,
+          "maxHeightM": 0.8,
+          "camera": {
+            "position": [
+              2.05,
+              1.6,
+              -1.38
+            ],
+            "target": [
+              3.78,
+              1.6,
+              -0.52
+            ]
+          },
+          "note": "White wall between a tall white cabinet and a framed panoramic photograph, above its text label (top ≈1.28 m)."
+        }
+      ],
+      "defaultHang": [
+        {
+          "wall": "feature",
+          "work": "large-1"
+        },
+        {
+          "wall": "partition",
+          "work": "large-3"
+        },
+        {
+          "wall": "panorama",
+          "work": "medium-2"
+        }
+      ],
+      "spawn": {
+        "position": [
+          0.4,
+          1.6,
+          0.3
+        ],
+        "target": [
+          -3.279,
+          1.45,
+          1.181
+        ]
+      },
+      "bounds": {
+        "min": [
+          -2.2,
+          0,
+          -2
+        ],
+        "max": [
+          3,
+          2.6,
+          2.6
+        ]
+      },
+      "lighting": {
+        "lamps": [
+          {
+            "position": [
+              0.25,
+              2.5,
+              3.24
+            ],
+            "color": "#ffe0b0",
+            "radius": 2.2
+          },
+          {
+            "position": [
+              1.16,
+              2.5,
+              2.24
+            ],
+            "color": "#ffe0b0",
+            "radius": 2
+          },
+          {
+            "position": [
+              3.3,
+              2.5,
+              -0.9
+            ],
+            "color": "#ffe0b0",
+            "radius": 2
+          },
+          {
+            "position": [
+              -2.4,
+              2.5,
+              0.85
+            ],
+            "color": "#ffe0b0",
+            "radius": 2.2
+          }
+        ]
+      }
+    },
+    {
+      "key": "cafe",
+      "name": "Café terrace",
+      "file": "assets/splats/cafe/terrace.spz",
+      "poster": "assets/splats/cafe/terrace-poster.jpg",
+      "teaser": "assets/splats/cafe/terrace-teaser.jpg",
+      "teaserWorkId": "large-2",
+      "splats": 860000,
+      "credit": {
+        "title": "Restaurants garden in Trogir, Croatia",
+        "author": "tosolini",
+        "authorUrl": "https://superspl.at/user/tosolini",
+        "url": "https://superspl.at/scene/4cd0937b",
+        "license": "CC BY 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+        "changes": "Cropped to the restaurant terrace around the stone house with the green door (17 × 16 m), floor moved to y=0, simplified from 1.79M to 0.86M splats, converted to SPZ (captured metric with an XGRIDS PortalCam; scale and orientation unchanged)."
+      },
+      "transform": {
+        "position": [
+          0,
+          0,
+          0
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "scale": 1
+      },
+      "fitNote": "The big stone wall takes Birds and the 32 × 48 in works, hung above the table backs. No second wall takes a 32 × 48 in work: the wall under the stair is cut by the railing at ≈2.3 m, and the other façades are behind trees, the door and the window.",
+      "walls": [
+        {
+          "id": "stone-wall",
+          "label": "Stone wall by the green door",
+          "center": [
+            1.433,
+            1.6,
+            3.439
+          ],
+          "normal": [
+            -0.3927,
+            0,
+            -0.9197
+          ],
+          "maxWidthM": 1.4,
+          "maxHeightM": 2.25,
+          "minBottomM": 1.15,
+          "maxTopM": 3.4,
+          "camera": {
+            "position": [
+              0.41,
+              1.6,
+              1.05
+            ],
+            "target": [
+              1.433,
+              1.6,
+              3.439
+            ]
+          },
+          "note": "Pale limestone ashlar wall between the pillar by the green door and the house corner (1.5 m), clear from the bistro chairs (backs ≈0.9 m) up past 3.4 m; a hanging flower pot sits near its top-left."
+        },
+        {
+          "id": "under-stair",
+          "label": "Under the stone stair",
+          "center": [
+            4.924,
+            1.28,
+            0.587
+          ],
+          "normal": [
+            -0.4448,
+            0,
+            -0.8956
+          ],
+          "maxWidthM": 1,
+          "maxHeightM": 1,
+          "camera": {
+            "position": [
+              3.89,
+              1.6,
+              -1.49
+            ],
+            "target": [
+              4.918,
+              1.28,
+              0.574
+            ]
+          },
+          "note": "Stone wall left of the green door, under the wrought-iron stair, below a wall lantern; centre kept low (1.28 m) to clear the lantern and the stair railing."
+        }
+      ],
+      "defaultHang": [
+        {
+          "wall": "stone-wall",
+          "work": "large-2"
+        },
+        {
+          "wall": "under-stair",
+          "work": "medium-4"
+        }
+      ],
+      "spawn": {
+        "position": [
+          0.8,
+          1.6,
+          -1.2
+        ],
+        "target": [
+          2.2,
+          1.6,
+          2.4
+        ]
+      },
+      "bounds": {
+        "min": [
+          -2,
+          0,
+          -4
+        ],
+        "max": [
+          5,
+          2.4,
+          2.6
+        ]
+      },
+      "lighting": {
+        "lamps": [
+          {
+            "position": [
+              4.45,
+              1.95,
+              0.64
+            ],
+            "color": "#ffb46b",
+            "radius": 2
+          },
+          {
+            "position": [
+              2.1,
+              1.94,
+              1.72
+            ],
+            "color": "#ffb46b",
+            "radius": 2.2
+          },
+          {
+            "position": [
+              -0.71,
+              1.66,
+              1.96
+            ],
+            "color": "#ffc07a",
+            "radius": 1.8
+          },
+          {
+            "position": [
+              0.26,
+              1.63,
+              3.95
+            ],
+            "color": "#ffc07a",
+            "radius": 1.6
+          }
+        ]
+      },
+      "sky": {
+        "zenith": "#6f86a6",
+        "horizon": "#d9cdbd"
+      }
+    }
+  ]
+}

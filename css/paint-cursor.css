@@ -1,0 +1,41 @@
+/* Paint-brush cursor and the paint drops layer (js/paint-cursor.js).
+   Brush: Phosphor Icons "paint-brush" (fill), MIT. Drawn at 24px; hotspot 1 22 = the bristle tip. */
+
+@media (hover: hover) and (pointer: fine) {
+  html { cursor: url("../assets/ui/brush-cursor.svg") 1 22, auto; }
+
+  /* Clickable things: the same brush with paint on its tip. */
+  html :where(
+    a[href], button:not(:disabled), [role="button"], summary, label[for], select:not(:disabled),
+    input:is([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"],
+             [type="range"], [type="file"], [type="color"]):not(:disabled),
+    .checklist__row
+  ):not(.room, .room *) {
+    cursor: url("../assets/ui/brush-cursor-paint.svg") 1 22, pointer;
+  }
+
+  /* Text fields keep the text cursor. */
+  html :where(
+    input:not([type="checkbox"], [type="radio"], [type="submit"], [type="button"], [type="reset"],
+              [type="range"], [type="file"], [type="color"], [type="hidden"]),
+    textarea, [contenteditable]:not([contenteditable="false"])
+  ):not(:disabled) {
+    cursor: text;
+  }
+
+  /* The 3D room overlay keeps its own cursors (work.css). */
+  .room { cursor: auto; }
+}
+
+.paint-drops {
+  position: fixed; inset: 0;
+  z-index: 99; /* above the page and the envelope, below the room overlay (100) and the top layer */
+  pointer-events: none;
+  overflow: hidden;
+  contain: strict;
+}
+.paint-drop {
+  position: absolute; left: 0; top: 0;
+  pointer-events: none;
+  will-change: opacity, transform;
+}

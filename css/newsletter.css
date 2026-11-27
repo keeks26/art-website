@@ -1,0 +1,251 @@
+/*
+  Newsletter popup, inline newsletter section, floating envelope, and the privacy/terms pages.
+  Markup is built by js/newsletter.js and js/envelope.js. Tokens come from css/base.css.
+*/
+
+.nl-dialog, .newsletter { --nl-paper: #F6F5F1; }
+
+/* ---------- Shared sign-up form ---------- */
+.nl-form__label {
+  display: block; margin-bottom: 8px;
+  font-size: 14px; font-weight: 500; color: var(--ink-soft);
+}
+.nl-form__controls { display: flex; gap: 10px; }
+.nl-form__input {
+  flex: 1; min-width: 0; height: 52px; padding: 0 18px;
+  border: 1px solid rgba(18, 22, 31, .28); border-radius: 6px;
+  background: rgba(255, 255, 255, .72);
+  font-size: 16px; /* 16px: no zoom-on-focus on iOS */
+  transition: border-color .3s var(--ease);
+}
+.nl-form__input::placeholder { color: rgba(91, 96, 107, .7); }
+.nl-form__input:hover { border-color: rgba(18, 22, 31, .45); }
+.nl-form__input:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 2px; border-color: transparent; }
+.nl-form__input[aria-invalid="true"] { border-color: var(--sold); }
+
+/* Sign Up: solid ink at rest; on hover/focus it empties to an ink outline with a soft glow and six
+   sparkles fly out from behind the label (they sit inside the button at rest, ink on ink, so they
+   don't show). isolation keeps them inside the button's own stacking context. */
+.nl-form__submit {
+  --star-ease: cubic-bezier(.05, .83, .43, .96);
+  position: relative; isolation: isolate;
+  flex: none; padding: 12px 35px;
+  border: 3px solid var(--ink); border-radius: 6px;
+  background: var(--ink); color: var(--nl-paper, #F6F5F1);
+  font-size: 17px; font-weight: 500; line-height: 22px;
+  transition: background-color .3s ease-in-out, color .3s ease-in-out, box-shadow .3s ease-in-out, transform .15s var(--ease);
+}
+.nl-form__submit-label { position: relative; z-index: 2; }
+.nl-form__submit:hover, .nl-form__submit:focus-visible {
+  background-color: transparent; color: var(--ink);
+  box-shadow: 0 0 25px rgba(18, 22, 31, .35);
+}
+.nl-form__submit:focus-visible { outline: 2px solid var(--cobalt); outline-offset: 3px; }
+.nl-form__submit:active { transform: scale(.95); }
+.nl-form__submit:disabled {
+  background-color: #3A404D; border-color: #3A404D; color: var(--nl-paper, #F6F5F1);
+  box-shadow: none; transform: none; cursor: progress;
+}
+
+.nl-star {
+  position: absolute; z-index: 1; height: auto;
+  fill: var(--ink);
+  pointer-events: none;
+  transition-property: top, left, filter;
+  transition-timing-function: var(--star-ease);
+}
+.nl-star--1 { top: 20%; left: 20%; width: 25px; transition-duration: 1s; }
+.nl-star--2 { top: 45%; left: 45%; width: 15px; transition-duration: 1s; }
+.nl-star--3 { top: 40%; left: 40%; width: 5px; transition-duration: 1s; }
+.nl-star--4 { top: 20%; left: 40%; width: 8px; transition-duration: .8s; }
+.nl-star--5 { top: 25%; left: 45%; width: 15px; transition-duration: .6s; }
+.nl-star--6 { top: 5%; left: 50%; width: 5px; transition-duration: .8s; }
+
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star {
+  z-index: 3;
+  filter: drop-shadow(0 0 6px rgba(18, 22, 31, .45));
+}
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star--1 { top: -80%; left: -30%; }
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star--2 { top: -25%; left: 10%; }
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star--3 { top: 55%; left: 25%; }
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star--4 { top: 30%; left: 80%; }
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star--5 { top: 25%; left: 115%; }
+.nl-form__submit:is(:hover, :focus-visible):not(:disabled) .nl-star--6 { top: 5%; left: 60%; }
+
+.nl-form__error { min-height: 1.6em; margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--sold); }
+.nl-form__fine { font-size: 13px; line-height: 1.55; color: var(--ink-soft); max-width: 52ch; }
+.nl-form__fine a { color: inherit; }
+.nl-form__fine a:hover { color: var(--ink); }
+
+.nl-thanks:focus { outline: none; }
+.nl-thanks__text { font: 400 clamp(22px, 2.2vw, 26px)/1.25 var(--font-display); }
+.nl-thanks__note { margin-top: 10px; font-size: 14px; color: var(--ink-soft); }
+.nl-thanks__note a { word-break: break-all; }
+
+@media (max-width: 480px) {
+  .nl-form__controls { flex-direction: column; }
+  .nl-form__input { flex: none; }
+  .nl-form__submit { width: 100%; }
+}
+
+/* ---------- Popup ---------- */
+.nl-dialog {
+  width: min(540px, calc(100vw - 24px)); max-width: none;
+  max-height: calc(100dvh - 24px);
+  margin: auto; padding: 0; border: 0;
+  background: transparent; color: var(--ink);
+  overflow: visible;
+}
+.nl-dialog::backdrop { background: rgba(18, 22, 31, .36); }
+.nl-dialog[open] { animation: nl-in 250ms var(--ease); }
+.nl-dialog[open]::backdrop { animation: nl-fade 250ms var(--ease); }
+@keyframes nl-in { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+@keyframes nl-fade { from { opacity: 0; } }
+
+.nl-dialog__card {
+  position: relative;
+  max-height: calc(100dvh - 24px); overflow-y: auto; overscroll-behavior: contain;
+  padding: clamp(36px, 5vw, 52px) clamp(24px, 5vw, 52px) clamp(28px, 4vw, 40px);
+  background: var(--nl-paper);
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(18, 22, 31, .08), 0 28px 64px -16px rgba(18, 22, 31, .32);
+}
+/* The Birds drawing: low opacity, bottom-right, cropped by the card. */
+.nl-dialog__artbox { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.nl-dialog__art {
+  position: absolute; right: -14%; bottom: -34%;
+  width: auto; max-width: none; height: 128%;
+  opacity: .1;
+}
+.nl-dialog__card > :not(.nl-dialog__artbox) { position: relative; }
+
+.nl-dialog__title {
+  margin-right: 32px; /* clear the × */
+  font: 400 clamp(28px, 4vw, 36px)/1.1 var(--font-display);
+  letter-spacing: -0.005em;
+}
+.nl-dialog__text { margin: 12px 0 28px; font-size: 17px; line-height: 1.55; color: var(--ink-soft); max-width: 36ch; }
+.nl-dialog .nl-form__fine { margin-top: 2px; }
+
+.nl-dialog__close {
+  position: absolute !important; right: 10px; top: 10px;
+  display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+  color: var(--ink-soft);
+  transition: color .3s var(--ease), background-color .3s var(--ease);
+}
+.nl-dialog__close:hover { color: var(--ink); background: rgba(18, 22, 31, .06); }
+
+/* ---------- Inline section (landing, after "Meet the artist") ---------- */
+.newsletter {
+  position: relative; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px 6vw;
+  margin-top: clamp(96px, 14vh, 160px);
+  padding: clamp(72px, 11vh, 120px) var(--gutter);
+  background: var(--nl-paper);
+  border-block: 1px solid var(--hairline);
+}
+.newsletter > :not(.newsletter__art) { position: relative; }
+.newsletter__art { position: absolute; inset: 0; pointer-events: none; }
+.newsletter__drawing {
+  position: absolute; right: 3vw; top: -18%;
+  width: auto; max-width: none; height: 150%;
+  opacity: .09;
+}
+.newsletter__title {
+  font: 500 clamp(26px, 2.4vw, 34px)/1.15 var(--font-ui);
+  letter-spacing: -0.012em;
+  max-width: 12ch;
+}
+.newsletter__text { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; max-width: 40ch; margin-bottom: 28px; }
+.newsletter .nl-form-wrap { max-width: 560px; }
+
+@media (max-width: 720px) {
+  .newsletter { grid-template-columns: 1fr; padding-block: 64px; }
+  .newsletter__title { max-width: none; }
+  .newsletter__drawing { right: -38%; top: auto; bottom: -12%; height: 105%; opacity: .08; }
+}
+
+/* ---------- Floating envelope ---------- */
+.envelope {
+  --env-w: clamp(56px, 4.7vw, 68px);
+  position: fixed; z-index: 40; top: 62%;
+  right: clamp(6px, calc((var(--gutter) - var(--env-w)) / 2), 24px);
+  width: var(--env-w); padding: 0;
+  visibility: hidden;
+  transition: visibility 0s .9s;
+}
+.envelope.is-visible { visibility: visible; transition: visibility 0s; }
+.envelope:focus-visible { outline-offset: 6px; border-radius: 4px; }
+
+/* the tuck-away happens inside, so the button's box stays put (envelope.js measures it) */
+.envelope__slide {
+  display: block;
+  transform: translateX(calc(100% + 40px));
+  transition: transform .9s var(--ease);
+}
+.envelope.is-visible .envelope__slide { transform: none; }
+.envelope__float { display: block; animation: env-float 7s ease-in-out infinite alternate; }
+.envelope__shake { display: block; transform-origin: 50% 85%; }
+.envelope__shake.is-shaking { animation: env-shake 600ms ease-in-out; }
+
+.envelope__art {
+  width: 100%; height: auto; overflow: visible;
+  filter: drop-shadow(0 1px 1px rgba(18, 22, 31, .12)) drop-shadow(0 7px 10px rgba(18, 22, 31, .14));
+  transition: transform .45s var(--ease);
+}
+.envelope:hover .envelope__art, .envelope:focus-visible .envelope__art { transform: translateX(-4px) rotate(-2deg); }
+.envelope__paper { fill: #F7F7F3; stroke: rgba(18, 22, 31, .3); stroke-width: 1; }
+.envelope__fold { fill: none; stroke: rgba(18, 22, 31, .16); stroke-width: 1; }
+.envelope__flap { fill: #F1F1EC; stroke: rgba(18, 22, 31, .3); stroke-width: 1; stroke-linejoin: round; }
+.envelope__stamp { fill: none; stroke: var(--leaf); stroke-width: 1; stroke-dasharray: 1.6 1.2; }
+
+@keyframes env-float {
+  from { transform: translateY(-3px) rotate(-1.5deg); }
+  to { transform: translateY(3px) rotate(.5deg); }
+}
+@keyframes env-shake {
+  0%, 100% { transform: none; }
+  14% { transform: rotate(-5deg); }
+  30% { transform: rotate(4.5deg); }
+  46% { transform: rotate(-3.5deg); }
+  62% { transform: rotate(2.5deg); }
+  80% { transform: rotate(-1deg); }
+}
+
+@media (max-width: 720px) {
+  .envelope { --env-w: 50px; top: auto; bottom: 18px; right: 10px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nl-dialog[open], .nl-dialog[open]::backdrop,
+  .envelope__float, .envelope__shake.is-shaking { animation: none; }
+  .envelope, .envelope.is-visible, .envelope__slide, .envelope__art, .nl-form__input, .nl-dialog__close { transition: none; }
+  /* Sign Up / Submit: colour change only */
+  .nl-star { display: none; }
+  .nl-form__submit:active { transform: none; }
+}
+
+/* ---------- Privacy / terms pages ---------- */
+.legal {
+  padding: clamp(48px, 8vh, 96px) var(--gutter) clamp(96px, 14vh, 160px);
+  max-width: calc(72ch + 2 * var(--gutter));
+}
+.legal h1 { font: 400 clamp(34px, 4vw, 48px)/1.1 var(--font-display); margin-bottom: 8px; }
+.legal__updated { color: var(--ink-soft); font-size: 14px; }
+.legal__draft {
+  margin: 32px 0 48px; padding: 20px 24px;
+  border: 1px solid rgba(176, 138, 62, .55); border-left-width: 3px;
+  background: rgba(255, 255, 255, .45);
+  font-size: 15px;
+}
+.legal__draft strong { font-weight: 600; }
+.legal__draft p + p, .legal__draft ul { margin-top: .7em; }
+.legal__draft ul { list-style: disc; padding-left: 1.2em; }
+.legal__draft li + li { margin-top: .35em; }
+.legal h2 { font: 500 21px/1.3 var(--font-ui); margin: 40px 0 10px; letter-spacing: -0.005em; }
+.legal p, .legal li { font-size: 17px; line-height: 1.65; }
+.legal p + p { margin-top: .8em; }
+.legal section > ul { list-style: disc; padding-left: 1.2em; margin-top: .6em; }
+.legal section > ul li + li { margin-top: .3em; }
+.legal .todo { font-size: inherit; }
+.legal .legal__draft p, .legal .legal__draft li { font-size: 15px; line-height: 1.6; }

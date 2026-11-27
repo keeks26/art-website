@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Painting — Kirtana</title>
+  <meta name="description" content="A painting by Kirtana: size, price and availability, and a view of it hung in real 3D-captured rooms." />
+  <meta name="theme-color" content="#EEEDE8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Schibsted+Grotesk:wght@400;500;600&display=swap" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="icon" href="assets/brand/signature.png" type="image/png" />
+  <link rel="stylesheet" href="css/work.css" />
+  <link rel="stylesheet" href="css/newsletter.css" />
+  <link rel="stylesheet" href="css/paint-cursor.css" />
+  <!-- three.js + Spark are only fetched when "Step inside" / "See it on your wall" is used. -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+        "@sparkjsdev/spark": "https://cdn.jsdelivr.net/npm/@sparkjsdev/spark@2.4.0/dist/spark.module.min.js",
+        "uqr": "https://cdn.jsdelivr.net/npm/uqr@0.1.3/dist/index.mjs"
+      }
+    }
+  </script>
+  <script type="module" src="js/work.js"></script>
+  <script type="module" src="js/newsletter.js"></script>
+  <script type="module" src="js/paint-cursor.js"></script>
+</head>
+<body class="page-work">
+  <a class="skip-link" href="#main">Skip to the painting</a>
+
+  <header class="site-header">
+    <a class="site-header__mark" href="index.html" aria-label="Kirtana, home">
+      <img src="assets/brand/signature.png" alt="Kirtana" width="1200" height="1124" />
+    </a>
+    <nav class="site-nav" aria-label="Main">
+      <a href="index.html#wall">Wall</a>
+      <a href="index.html#rooms">Rooms</a>
+      <a href="index.html#about">Meet the artist</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="sound-toggle" type="button" data-sound-toggle aria-pressed="false">
+      Sound <span class="sound-toggle__state">off</span>
+    </button>
+  </header>
+
+  <main id="main" class="work" aria-busy="true">
+    <div class="work__stage">
+      <figure class="work__art" id="work-art"></figure>
+    </div>
+
+    <section class="work__label" aria-labelledby="work-title">
+      <p class="work__artist">Kirtana</p>
+      <h1 class="work__title" id="work-title">&nbsp;</h1>
+      <p class="work__meta" id="work-meta"></p>
+      <p class="work__size" id="work-size"></p>
+
+      <div class="work__sale">
+        <p class="work__price" id="work-price"></p>
+        <p class="status" id="work-status"></p>
+      </div>
+
+      <a class="work__buy" id="work-buy" href="#">Reserve / Buy</a>
+
+      <div class="work__see">
+        <button class="work__action" type="button" id="step-inside">
+          <span class="work__action-title">Step inside</span>
+          <span class="work__action-note">See it hung at true size in a 3D-captured room</span>
+        </button>
+        <button class="work__action" type="button" id="see-on-wall">
+          <span class="work__action-title">See it on your wall</span>
+          <span class="work__action-note">Life-size, through your phone's camera</span>
+        </button>
+      </div>
+
+      <p class="work__note" id="work-shipping"></p>
+      <div class="work__story" id="work-story" hidden></div>
+    </section>
+
+    <nav class="work__pager" aria-label="More paintings">
+      <a class="work__pager-link work__pager-link--prev" id="work-prev" href="index.html#wall" rel="prev"></a>
+      <a class="work__pager-wall" href="index.html#wall">Back to the wall</a>
+      <a class="work__pager-link work__pager-link--next" id="work-next" href="index.html#wall" rel="next"></a>
+    </nav>
+  </main>
+
+  <footer class="site-footer">
+    <span>Paintings by Kirtana</span>
+    <a href="contact.html">Contact</a>
+    <div class="site-footer__socials" data-socials hidden></div>
+  </footer>
+</body>
+</html>

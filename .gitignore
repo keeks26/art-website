@@ -1,0 +1,30 @@
+# Kirtana's artwork and brand: kept out of version control on purpose.
+# They must be uploaded to the web host directly (see "Deploying" in data/README.md).
+assets/paintings/
+assets/works/
+assets/brand/
+# 3D room previews: these renders show her paintings hanging on the walls.
+assets/splats/**/*teaser*.jpg
+
+# Personal contact details (email, social links). Template: data/site.example.json
+data/site.json
+
+# Secrets and keys
+.env
+.env.*
+*.key
+*.pem
+secrets/
+*.secret*
+
+# System and tooling clutter
+.DS_Store
+node_modules/
+
+# Scratch output (screenshots, temp renders, logs)
+tmp/
+.tmp/
+scratch/
+*.log
+assets/splats/_raw/
+assets/splats/_out/
