@@ -1,6 +1,6 @@
 # Kirtana's art corner
 
-Hi, I'm **Kirtana Bhat**, a self-taught artist based in Germany. This website is my attempt at
+Hi, I'm **Kirtana Bhat**, a computer science engineer and self-taught artist based in Germany. This website is my attempt at
 learning to build with AI and upskilling myself. I made it by directing AI coding agents (Anthropic's
 Claude, working as a small team of agents that built, reviewed and tested the site) and reviewing
 everything they produced, from the true-scale wall to the 3D rooms.
