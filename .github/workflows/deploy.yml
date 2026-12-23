@@ -1,0 +1,47 @@
+name: Deploy site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out site code
+        uses: actions/checkout@v4
+        with:
+          path: site
+
+      - name: Check out private images
+        uses: actions/checkout@v4
+        with:
+          repository: keeks26/art-assets
+          token: ${{ secrets.ASSETS_TOKEN }}
+          path: private
+          persist-credentials: false
+
+      - name: Combine code and images
+        run: |
+          rm -rf private/.git
+          cp -R private/. site/
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deployment
+        uses: actions/deploy-pages@v4
