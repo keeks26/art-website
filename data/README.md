@@ -69,4 +69,4 @@ These are listed in the project's `.gitignore` on purpose, so they never end up 
 Upload these to the web host directly (or keep them in a private place); without them the site has no images, previews or contact details. Room previews can be re-rendered from the 3D rooms at any time.
 
 ## Credits
-Brush cursor (`assets/ui/brush-cursor*.svg`): [Phosphor Icons](https://phosphoricons.com) "paint-brush", MIT, © 2023 Phosphor Icons; click paint drops: [Paint Engine](https://github.com/alexandrewillame/paint-engine) by Alexandre Willame, MIT (`js/vendor/paint-engine.js`, licence in `js/vendor/paint-engine.LICENSE`). 3D rooms: Gaussian-splat captures from [SuperSplat](https://superspl.at), CC BY 4.0; titles, authors and changes for each room are in `assets/splats/rooms.json` and shown in the room overlay.
+3D rooms: Gaussian-splat captures from [SuperSplat](https://superspl.at), CC BY 4.0; titles, authors and changes for each room are in `assets/splats/rooms.json` and shown in the room overlay.

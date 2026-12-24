@@ -33,10 +33,9 @@ note, and two ways to picture it at home:
 
 - Black floater frames drawn identically everywhere (wall, painting page, 3D rooms, AR), with the
   photo never cropped or stretched.
-- A newsletter pop-up (once, 4 s after the first visit; not again for 14 days) and section.
-- A *Get In Touch* contact page, a floating envelope that opens the newsletter, and draft privacy
-  and terms pages.
-- A paint-brush cursor whose clicks leave a short-lived splash of paint.
+- A *Get In Touch* contact page and draft privacy and terms pages.
+- A floating kraft-paper envelope in the corner; the newsletter, Reserve / Buy and phone AR are
+  marked "Coming soon" for now (their code is kept, commented out, for later).
 - A watercolour swash behind my name on hover, and my signature drawing itself on load.
 - Optional quiet sounds, off by default.
 - Keyboard navigable, with `prefers-reduced-motion` respected throughout.
@@ -96,9 +95,7 @@ js/
   work.js, ar.js    painting page and phone AR
   room/             the 3D rooms: engine (Spark + three.js), hanging logic, frames, controls
   newsletter.js, envelope.js, contact.js, forms.js, footer.js
-  paint-cursor.js   brush cursor paint drops
   sound.js          optional one-shot sounds (procedural, no audio files)
-  vendor/           third-party code kept with its licence
 data/
   works.json        generated painting catalogue (do not edit by hand)
   overrides.json    real sizes, prices, titles: edit this
@@ -135,8 +132,6 @@ directly to the web host. The site has no server side; any static host works.
 | [Spark](https://sparkjs.dev) 2.4.0 + [three.js](https://threejs.org) 0.180.0 | rendering the Gaussian-splat rooms |
 | [model-viewer](https://modelviewer.dev) 4.4.0 | phone AR |
 | [uqr](https://github.com/unjs/uqr) 0.1.3 | the desktop QR code |
-| [Paint Engine](https://github.com/alexandrewillame/paint-engine) 1.0.2 (MIT) | the click paint drops |
-| [Phosphor Icons](https://phosphoricons.com) (MIT) | the brush cursor |
 | [Gloock](https://fonts.google.com/specimen/Gloock), [Schibsted Grotesk](https://fonts.google.com/specimen/Schibsted+Grotesk) | type |
 
 The 3D libraries load from a CDN only when a visitor opens a room or AR.
