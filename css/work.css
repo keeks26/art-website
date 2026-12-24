@@ -130,11 +130,12 @@
 .work__action-title { font-size: 17px; font-weight: 500; color: var(--ink); }
 .work__action-note { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
 .work__action[aria-busy="true"] .work__action-title::after { content: " …"; }
-/* "Coming soon" row: blurred and inert, with a crisp label on top */
-.work__action--soon { pointer-events: none; user-select: none; -webkit-user-select: none; }
-.work__action--soon > :not(.work__soon), .work__action--soon::after { filter: blur(3px); opacity: .7; }
+/* "Coming soon" row: inert and slightly faded, with the label where the arrow would be */
+.work__action--soon { pointer-events: none; user-select: none; -webkit-user-select: none; padding-right: 132px; }
+.work__action--soon > :not(.work__soon) { opacity: .6; }
+.work__action--soon::after { content: none; }
 .work__soon {
-  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  position: absolute; right: 0; top: 50%; transform: translateY(-50%);
   padding: 4px 12px; border-radius: 999px;
   background: var(--ink); color: var(--wall);
   font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
