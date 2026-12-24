@@ -177,9 +177,10 @@
 
 /* ---------- Floating envelope ---------- */
 .envelope {
-  --env-w: clamp(56px, 4.7vw, 68px);
-  position: fixed; z-index: 40; top: 62%;
-  right: clamp(6px, calc((var(--gutter) - var(--env-w)) / 2), 24px);
+  --env-w: clamp(84px, 6.6vw, 104px);
+  position: fixed; z-index: 40;
+  right: max(clamp(14px, 2vw, 28px), env(safe-area-inset-right));
+  bottom: max(clamp(16px, 2.5vw, 32px), env(safe-area-inset-bottom));
   width: var(--env-w); padding: 0;
   visibility: hidden;
   transition: visibility 0s .9s;
@@ -197,6 +198,10 @@
 .envelope__float { display: block; animation: env-float 7s ease-in-out infinite alternate; }
 .envelope__shake { display: block; transform-origin: 50% 85%; }
 .envelope__shake.is-shaking { animation: env-shake 600ms ease-in-out; }
+/* hover: a full one-second shake (mouse/trackpad only; touch has no hover) */
+@media (hover: hover) {
+  .envelope:hover .envelope__shake { animation: env-shake-hover 1s ease-in-out; }
+}
 
 .envelope__art {
   width: 100%; height: auto; overflow: visible;
@@ -243,6 +248,18 @@
   from { transform: translateY(-3px) rotate(-1.5deg); }
   to { transform: translateY(3px) rotate(.5deg); }
 }
+@keyframes env-shake-hover {
+  0%, 100% { transform: none; }
+  8% { transform: rotate(-6deg); }
+  18% { transform: rotate(6deg); }
+  28% { transform: rotate(-5.5deg); }
+  38% { transform: rotate(5deg); }
+  48% { transform: rotate(-4.5deg); }
+  58% { transform: rotate(4deg); }
+  68% { transform: rotate(-3deg); }
+  78% { transform: rotate(2.5deg); }
+  88% { transform: rotate(-1.5deg); }
+}
 @keyframes env-shake {
   0%, 100% { transform: none; }
   14% { transform: rotate(-5deg); }
@@ -253,12 +270,12 @@
 }
 
 @media (max-width: 720px) {
-  .envelope { --env-w: 50px; top: auto; bottom: 18px; right: 10px; }
+  .envelope { --env-w: 68px; bottom: max(16px, env(safe-area-inset-bottom)); right: max(12px, env(safe-area-inset-right)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .nl-dialog[open], .nl-dialog[open]::backdrop, .nl-soon,
-  .envelope__float, .envelope__shake.is-shaking { animation: none; }
+  .envelope__float, .envelope__shake.is-shaking, .envelope:hover .envelope__shake { animation: none; }
   .envelope, .envelope.is-visible, .envelope__slide, .envelope__art, .nl-form__input, .nl-dialog__close { transition: none; }
   /* Sign Up / Submit: colour change only */
   .nl-star { display: none; }

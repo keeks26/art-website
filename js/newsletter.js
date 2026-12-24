@@ -22,7 +22,7 @@ const SOON = {
   line: 'Coming soon',
   text: 'My latest work, limited-time offers and early access, straight to your inbox.',
   note: 'Newsletter coming soon',
-  noteText: 'New paintings and early access, straight to your inbox. Not quite ready yet.',
+  noteText: 'New paintings and early access, straight to your inbox.',
 };
 
 const params = new URLSearchParams(location.search);
@@ -145,7 +145,7 @@ function main() {
     onOpen: () => { if (note.toggle()) sound.play('paper'); },
     onHide: () => note?.hide(false),
     avoid: '#wall-hang, #checklist, #work-art, [data-contact-form], .site-footer',
-    keepClear: 'main.work a[href], main.work button',
+    keepClear: 'main.work a[href], main.work button, .site-footer a[href]',
     debugShake: params.get('shake') === '1',
   });
   note = mountSoonNote(envelope.element);
@@ -413,7 +413,7 @@ main();
 //     label: 'Subscribe to the newsletter',
 //     onOpen: () => { sound.play('paper'); popup.open(); },
 //     avoid: '#wall-hang, #checklist, #work-art, [data-contact-form], .site-footer',
-//     keepClear: 'main.work a[href], main.work button',
+//     keepClear: 'main.work a[href], main.work button, .site-footer a[href]',
 //     debugShake: params.get('shake') === '1',
 //   });
 //

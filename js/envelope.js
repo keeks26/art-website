@@ -1,5 +1,5 @@
 /**
- * Floating kraft-paper envelope at the right edge of the screen. It drifts gently, gives one short
+ * Floating kraft-paper envelope in the bottom-right corner of the screen. It drifts gently, gives one short
  * shake every two minutes, and calls `onOpen` when clicked (for now the "Newsletter coming soon"
  * note). Styles: css/newsletter.css.
  * Mounted by js/newsletter.js; page scripts don't need to call it.
