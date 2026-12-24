@@ -1,11 +1,15 @@
 // The painting page: work.html?id=<id>
-// "#room" opens the 3D room overlay (Back closes it); "#ar" opens "See it on your wall".
+// "#room" opens the 3D room overlay (Back closes it).
+// "Reserve / Buy" and "See it on your wall" are "Coming soon" (see work.html); their old wiring is
+// kept below as comments.
 import {
   loadSite, getWork, neighbors, formatSize, formatPrice, formatStatus, appendWithTodo, setNumeric,
 } from './data.js';
 import { sound, mountSoundToggle } from './sound.js';
 import { mountSocials } from './footer.js';
-import { reserveLink } from './room/reserve.js';
+import { reserveLabel } from './room/reserve.js';
+// Re-enable when checkout/payment is ready:
+// import { reserveLink } from './room/reserve.js';
 import { FRAME_ADD_CM } from './room/hang.js';
 
 const $ = (sel) => document.querySelector(sel);
@@ -15,7 +19,8 @@ const id = params.get('id');
 let work = null;
 let room = null;      // open room controller
 let pushedRoom = false; // whether we added the #room history entry ourselves
-let ar = null;
+// Re-enable when AR is ready ("See it on your wall"; "#ar" opened it too):
+// let ar = null;
 
 mountSoundToggle();
 init().catch((err) => {
@@ -44,10 +49,13 @@ async function init() {
       location.hash = 'room';
     }
   });
-  $('#see-on-wall').addEventListener('click', () => {
-    sound.play('tap');
-    openAr(false);
-  });
+  // Re-enable when AR is ready (and drop `disabled`, `aria-disabled`, the --soon class and the
+  // "Coming soon" label from #see-on-wall in work.html). While disabled, ar.js and model-viewer
+  // are never loaded.
+  // $('#see-on-wall').addEventListener('click', () => {
+  //   sound.play('tap');
+  //   openAr(false);
+  // });
   window.addEventListener('hashchange', syncHash);
   syncHash();
 }
@@ -143,12 +151,15 @@ function renderWork(w, site) {
   status.classList.add(`status--${w.status}`);
   if (w.status === 'sold') status.hidden = true;
 
-  // Primary action: an email with the subject filled in; until her address is set, the contact page.
-  const buy = $('#work-buy');
-  const reserve = reserveLink(w, site);
-  buy.textContent = reserve.label;
-  buy.href = reserve.href;
-  buy.addEventListener('click', () => sound.play('paper'));
+  // Primary action: a disabled "Coming soon" button; it does nothing when clicked.
+  $('#work-buy-label').textContent = reserveLabel(w);
+  // Re-enable when checkout/payment is ready (and turn #work-buy back into the <a> in work.html):
+  // an email with the subject filled in; until her address is set, the contact page.
+  // const buy = $('#work-buy');
+  // const reserve = reserveLink(w, site);
+  // buy.textContent = reserve.label;
+  // buy.href = reserve.href;
+  // buy.addEventListener('click', () => sound.play('paper'));
 
   // Shipping / certificate note.
   const ship = $('#work-shipping');
@@ -197,13 +208,14 @@ function renderPager(prev, next) {
   fill($('#work-next'), next, 'Next');
 }
 
-/* ---------- #room / #ar ---------- */
+/* ---------- #room (and #ar, see openAr) ---------- */
 
 function syncHash() {
   if (!work) return;
   if (location.hash === '#room') openRoomOverlay();
   else closeRoomOverlay();
-  if (location.hash === '#ar') openAr(true);
+  // Re-enable when AR is ready:
+  // if (location.hash === '#ar') openAr(true);
 }
 
 async function openRoomOverlay() {
@@ -254,25 +266,26 @@ function closeRoomOverlay() {
   $('#step-inside').focus({ preventScroll: true });
 }
 
-async function openAr(fromLink) {
-  if (ar) return;
-  try {
-    const { openAR } = await import('./ar.js');
-    ar = openAR({
-      work,
-      sizeLabel: formatSize(work),
-      auto: fromLink,
-      onClose: () => {
-        ar = null;
-        if (location.hash === '#ar') history.replaceState(null, '', location.pathname + location.search);
-        $('#see-on-wall').focus({ preventScroll: true });
-      },
-    });
-  } catch (err) {
-    console.error(err);
-    alertInline($('#see-on-wall'), 'The wall preview could not be loaded. Check your connection and try again.');
-  }
-}
+// Re-enable when AR is ready: "See it on your wall" (loads js/ar.js, which loads model-viewer).
+// async function openAr(fromLink) {
+//   if (ar) return;
+//   try {
+//     const { openAR } = await import('./ar.js');
+//     ar = openAR({
+//       work,
+//       sizeLabel: formatSize(work),
+//       auto: fromLink,
+//       onClose: () => {
+//         ar = null;
+//         if (location.hash === '#ar') history.replaceState(null, '', location.pathname + location.search);
+//         $('#see-on-wall').focus({ preventScroll: true });
+//       },
+//     });
+//   } catch (err) {
+//     console.error(err);
+//     alertInline($('#see-on-wall'), 'The wall preview could not be loaded. Check your connection and try again.');
+//   }
+// }
 
 function alertInline(anchor, text) {
   let note = anchor.parentElement.querySelector('.work__alert');

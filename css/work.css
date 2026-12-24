@@ -97,6 +97,18 @@
 }
 .work__buy:hover { background: var(--cobalt); }
 .work__buy:focus-visible { outline-offset: 4px; }
+/* "Coming soon": quiet outline, no hover, nothing happens on click */
+.work__buy[aria-disabled="true"] {
+  gap: 12px;
+  background: rgba(18, 22, 31, .04); color: var(--ink-soft);
+  box-shadow: inset 0 0 0 1px rgba(18, 22, 31, .2);
+  cursor: not-allowed;
+}
+.work__buy-soon {
+  padding: 3px 9px; border-radius: 999px;
+  background: var(--ink); color: var(--wall);
+  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
 
 .work__see {
   display: grid; gap: 0;
@@ -118,6 +130,16 @@
 .work__action-title { font-size: 17px; font-weight: 500; color: var(--ink); }
 .work__action-note { font-size: 14px; color: var(--ink-soft); line-height: 1.45; }
 .work__action[aria-busy="true"] .work__action-title::after { content: " …"; }
+/* "Coming soon" row: blurred and inert, with a crisp label on top */
+.work__action--soon { pointer-events: none; user-select: none; -webkit-user-select: none; }
+.work__action--soon > :not(.work__soon), .work__action--soon::after { filter: blur(3px); opacity: .7; }
+.work__soon {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  padding: 4px 12px; border-radius: 999px;
+  background: var(--ink); color: var(--wall);
+  font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+  white-space: nowrap;
+}
 .work__alert { font-size: 14px; color: var(--sold); margin-top: 10px; }
 
 .work__note { font-size: 14px; color: var(--ink-soft); line-height: 1.55; }

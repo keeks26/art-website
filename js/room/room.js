@@ -4,7 +4,8 @@
 
 import { loadSite, loadWorks, setNumeric, formatSize, formatPrice, formatStatus } from "../data.js";
 import { openingHang, hangWork, fillRoom, fitsRoom } from "./hang.js";
-import { reserveLink } from "./reserve.js";
+// Re-enable when checkout/payment is ready (the label's "Reserve" link, see below):
+// import { reserveLink } from "./reserve.js";
 
 const ROOMS_URL = "assets/splats/rooms.json";
 const STORE_KEY = "kirtana.room";
@@ -104,9 +105,10 @@ export function openRoom({ work, sound, sourceImages = [], sizeLabel = "", onReq
   const labelPrice = el("span", { class: "room__price" });
   const labelStatus = el("span", { class: "status" });
   const labelSale = el("p", { class: "room__sale" }, [labelPrice, labelStatus]);
-  const reserveA = el("a", { class: "room__link room__link--primary", href: "#" });
+  // Re-enable when checkout/payment is ready ("Reserve / Buy" is "Coming soon" for now):
+  // const reserveA = el("a", { class: "room__link room__link--primary", href: "#" });
   const openA = el("a", { class: "room__link", href: "#", text: "Open painting" });
-  const labelActions = el("p", { class: "room__actions" }, [reserveA, openA]);
+  const labelActions = el("p", { class: "room__actions" }, [/* reserveA, */ openA]);
   // Quiet note when the wanted work fits no wall here, with the rooms where it does.
   const misfitText = el("p", { class: "room__misfit-text" });
   const misfitRooms = el("p", { class: "room__misfit-rooms" });
@@ -277,9 +279,10 @@ export function openRoom({ work, sound, sourceImages = [], sizeLabel = "", onReq
     labelStatus.textContent = formatStatus(w);
     labelStatus.className = `status status--${w.status}`;
     labelStatus.hidden = w.status === "sold";
-    const r = reserveLink(w, site);
-    reserveA.textContent = r.short;
-    reserveA.href = r.href;
+    // Re-enable when checkout/payment is ready:
+    // const r = reserveLink(w, site);
+    // reserveA.textContent = r.short;
+    // reserveA.href = r.href;
     openA.href = `work.html?id=${encodeURIComponent(w.id)}`;
     openA.dataset.id = w.id;
     labelSale.hidden = labelActions.hidden = false;
@@ -511,7 +514,8 @@ export function openRoom({ work, sound, sourceImages = [], sizeLabel = "", onReq
       onRequestClose?.();
     }
   });
-  reserveA.addEventListener("click", () => sound.play("paper"));
+  // Re-enable when checkout/payment is ready:
+  // reserveA.addEventListener("click", () => sound.play("paper"));
   strip.addEventListener("keydown", (e) => {
     const items = [...strip.children];
     const at = items.indexOf(document.activeElement);

@@ -1,5 +1,7 @@
 /*
-  Newsletter popup, inline newsletter section, floating envelope, and the privacy/terms pages.
+  Newsletter "coming soon" note and section, the sign-up form (also used by the contact page),
+  the popup (unused until a newsletter provider is connected), floating envelope, and the
+  privacy/terms pages.
   Markup is built by js/newsletter.js and js/envelope.js. Tokens come from css/base.css.
 */
 
@@ -89,6 +91,8 @@
 }
 
 /* ---------- Popup ---------- */
+/* Not shown while the newsletter is "coming soon"; kept for the sign-up in js/newsletter.js.
+   Re-enable when a newsletter provider (e.g. Brevo, double opt-in) is connected. */
 .nl-dialog {
   width: min(540px, calc(100vw - 24px)); max-width: none;
   max-height: calc(100dvh - 24px);
@@ -158,6 +162,12 @@
 }
 .newsletter__text { font-size: clamp(18px, 1.45vw, 21px); line-height: 1.6; max-width: 40ch; margin-bottom: 28px; }
 .newsletter .nl-form-wrap { max-width: 560px; }
+.newsletter__soon {
+  margin-bottom: 10px;
+  font: 400 clamp(28px, 2.8vw, 38px)/1.1 var(--font-display);
+  letter-spacing: -0.005em;
+}
+.newsletter__soon + .newsletter__text { margin-bottom: 0; color: var(--ink-soft); }
 
 @media (max-width: 720px) {
   .newsletter { grid-template-columns: 1fr; padding-block: 64px; }
@@ -193,11 +203,41 @@
   filter: drop-shadow(0 1px 1px rgba(18, 22, 31, .12)) drop-shadow(0 7px 10px rgba(18, 22, 31, .14));
   transition: transform .45s var(--ease);
 }
-.envelope:hover .envelope__art, .envelope:focus-visible .envelope__art { transform: translateX(-4px) rotate(-2deg); }
-.envelope__paper { fill: #F7F7F3; stroke: rgba(18, 22, 31, .3); stroke-width: 1; }
-.envelope__fold { fill: none; stroke: rgba(18, 22, 31, .16); stroke-width: 1; }
-.envelope__flap { fill: #F1F1EC; stroke: rgba(18, 22, 31, .3); stroke-width: 1; stroke-linejoin: round; }
-.envelope__stamp { fill: none; stroke: var(--leaf); stroke-width: 1; stroke-dasharray: 1.6 1.2; }
+.envelope:hover .envelope__art, .envelope:focus-visible .envelope__art,
+.envelope[aria-expanded="true"] .envelope__art { transform: translateX(-4px) rotate(-2deg); }
+/* paper colours, grain and creases live in the SVG itself (js/envelope.js) */
+
+/* ---------- "Newsletter coming soon" note beside the envelope ---------- */
+.nl-soon {
+  --nl-soon-arrow: 50%;
+  position: fixed; z-index: 41; /* just above the envelope */
+  width: 300px;
+  padding: 16px 44px 16px 18px;
+  background: #F6F5F1; color: var(--ink);
+  border: 1px solid rgba(18, 22, 31, .12); border-radius: 6px;
+  box-shadow: 0 1px 2px rgba(18, 22, 31, .08), 0 14px 34px -12px rgba(18, 22, 31, .32);
+  animation: nl-soon-in 220ms var(--ease);
+}
+.nl-soon[hidden] { display: none; }
+.nl-soon:focus { outline: none; } /* focus lands on the note only so it is read out; × keeps its ring */
+/* small paper tail pointing at the envelope */
+.nl-soon::after {
+  content: ""; position: absolute; right: -6px; top: var(--nl-soon-arrow);
+  width: 10px; height: 10px; margin-top: -5px;
+  background: inherit;
+  border-top: 1px solid rgba(18, 22, 31, .12); border-right: 1px solid rgba(18, 22, 31, .12);
+  transform: rotate(45deg);
+}
+.nl-soon__title { font: 400 20px/1.2 var(--font-display); }
+.nl-soon__text { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--ink-soft); }
+.nl-soon__close {
+  position: absolute; right: 4px; top: 4px;
+  display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%;
+  color: var(--ink-soft);
+  transition: color .3s var(--ease), background-color .3s var(--ease);
+}
+.nl-soon__close:hover { color: var(--ink); background: rgba(18, 22, 31, .06); }
+@keyframes nl-soon-in { from { opacity: 0; transform: translateX(6px); } }
 
 @keyframes env-float {
   from { transform: translateY(-3px) rotate(-1.5deg); }
@@ -217,7 +257,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .nl-dialog[open], .nl-dialog[open]::backdrop,
+  .nl-dialog[open], .nl-dialog[open]::backdrop, .nl-soon,
   .envelope__float, .envelope__shake.is-shaking { animation: none; }
   .envelope, .envelope.is-visible, .envelope__slide, .envelope__art, .nl-form__input, .nl-dialog__close { transition: none; }
   /* Sign Up / Submit: colour change only */

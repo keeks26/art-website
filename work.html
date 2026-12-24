@@ -14,7 +14,8 @@
   <link rel="stylesheet" href="css/work.css" />
   <link rel="stylesheet" href="css/newsletter.css" />
   <link rel="stylesheet" href="css/paint-cursor.css" />
-  <!-- three.js + Spark are only fetched when "Step inside" / "See it on your wall" is used. -->
+  <!-- three.js + Spark are only fetched when "Step inside" is used ("uqr" is for "See it on your
+       wall", which is "Coming soon" and loads nothing for now). -->
   <script type="importmap">
     {
       "imports": {
@@ -63,16 +64,25 @@
         <p class="status" id="work-status"></p>
       </div>
 
+      <!-- Re-enable when checkout/payment is ready (js/work.js fills in the label and the mailto):
       <a class="work__buy" id="work-buy" href="#">Reserve / Buy</a>
+      -->
+      <button class="work__buy" id="work-buy" type="button" aria-disabled="true">
+        <span id="work-buy-label">Reserve / Buy</span>
+        <span class="work__buy-soon">Coming soon</span>
+      </button>
 
       <div class="work__see">
         <button class="work__action" type="button" id="step-inside">
           <span class="work__action-title">Step inside</span>
           <span class="work__action-note">See it hung at true size in a 3D-captured room</span>
         </button>
-        <button class="work__action" type="button" id="see-on-wall">
+        <!-- Re-enable when AR is ready: drop the --soon class, `disabled`, `aria-disabled` and the
+             "Coming soon" label, and uncomment the wiring in js/work.js. -->
+        <button class="work__action work__action--soon" type="button" id="see-on-wall" disabled aria-disabled="true">
           <span class="work__action-title">See it on your wall</span>
           <span class="work__action-note">Life-size, through your phone's camera</span>
+          <span class="work__soon">Coming soon</span>
         </button>
       </div>
 
